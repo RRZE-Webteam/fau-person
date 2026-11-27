@@ -18,8 +18,8 @@ tmp
 .sass-cache*
 img/logos/Browse.plb
 
-### Lokale Doku ###
-doc/Arbeitstagebuch.md
+### LLM workbook ###
+LLM-WORKBOOK.md
 ### Source Maps (nur Dev-Build) ###
 /css/*.map
 /js/*.map

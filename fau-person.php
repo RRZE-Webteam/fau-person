@@ -5,7 +5,7 @@ Plugin Name:        FAU Person
 Plugin URI:         https://github.com/RRZE-Webteam/fau-person
 GitHub Plugin URI:  https://github.com/RRZE-Webteam/fau-person
 Description:        Contact Card Plugin for FAU Websites
-Version:            3.10.13
+Version:            3.11.0
 Author:             RRZE-Webteam
 License:            GPLv3 or later
 Text Domain:        fau-person
