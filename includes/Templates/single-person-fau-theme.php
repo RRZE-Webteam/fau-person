@@ -26,8 +26,8 @@ $vers = $currentTheme->get( 'Version' );
                         <h1 id="maintop" class="screen-reader-text"><?php _e('Fehler','fau'); ?></h1>
                         <div class="alert">
                             <p>
-                                <strong><?php _e('Es tut uns leid.','fau'); ?></strong><br>
-                                <?php _e('Für den angegebenen Kontakt können keine Informationen abgerufen werden.','fau-person'); ?>
+                                <strong><?php _e('We are sorry.','fau'); ?></strong><br>
+                                <?php _e('We cannot get any information about this contact.','fau-person'); ?>
                             </p>
                         </div>
                     <?php }  ?> 

@@ -6,7 +6,6 @@ defined('ABSPATH') || exit;
 
 use FAU_Person\Main;
 use FAU_Person\Taxonomy\Kontakt;
-use FAU_Person\Taxonomy\Standort;
 
 /**
  * Laden und definieren der Posttypes
@@ -23,9 +22,6 @@ class Taxonomy extends Main {
     public function onLoaded() {
         $kontakt_posttype = new Kontakt( $this->pluginFile,  $this->settings);
         $kontakt_posttype->onLoaded();
-
-        $standort_posttype = new Standort( $this->pluginFile,  $this->settings);
-        $standort_posttype->onLoaded();
 
         // if( get_transient('fau-person-options') ) {
         //     flush_rewrite_rules();

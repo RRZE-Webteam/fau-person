@@ -4,8 +4,7 @@ namespace FAU_Person\Shortcodes;
 
 use FAU_Person\Data;
 use FAU_Person\Main;
-use function FAU_Person\Config\getShortcodeDefaults;
-use function FAU_Person\Config\getShortcodeSettings;
+use FAU_Person\Config;
 
 defined('ABSPATH') || exit;
 
@@ -20,7 +19,7 @@ class Kontakt extends Shortcodes
     public function __construct($pluginFile, $settings)
     {
         $this->pluginFile = $pluginFile;
-        $this->settings = getShortcodeSettings();
+        $this->settings = Config::getShortcodeSettings();
         $this->settings = $this->settings['kontakt'];
         add_action('init', [$this, 'initGutenberg']);
     }
@@ -36,7 +35,7 @@ class Kontakt extends Shortcodes
     public static function shortcode_kontakt($atts, $content = null)
     {
 
-        $defaults = getShortcodeDefaults('kontakt');
+        $defaults = Config::getShortcodeDefaults('kontakt');
         $arguments = shortcode_atts($defaults, $atts);
         $arguments = self::translate_parameters($arguments);
         $displayfield = Data::get_display_field($arguments['format'], $arguments['show'], $arguments['hide']);
@@ -45,8 +44,9 @@ class Kontakt extends Shortcodes
             return self::shortcode_kontaktListe($atts, $content);
         }
 
-        // Cache
-        if (empty($atts['nocache'])) {
+        // Cache: nicht lesen bei nocache oder, je nach Einstellung, für angemeldete Benutzer.
+        // Gespeichert wird die neu erzeugte Ausgabe trotzdem.
+        if (empty($atts['nocache']) && !Cache::skipForCurrentUser()) {
             $content = Cache::get($arguments, $displayfield);
             if (!empty($content)) {
                 Main::enqueueForeignThemes();
@@ -80,14 +80,14 @@ class Kontakt extends Shortcodes
 
         if (empty($id)) {
             if (empty($slug)) {
-                return '<div class="alert alert-danger">' . sprintf(__('Bitte geben Sie den Titel oder die ID des Kontakteintrags an.', 'fau-person'), $slug) . '</div>';
+                return '<div class="alert alert-danger">' . esc_html__('Please enter the title or ID of the contact entry.', 'fau-person') . '</div>';
             } else {
                 $posts = get_posts(array('name' => $slug, 'post_type' => 'person', 'post_status' => 'publish'));
                 if ($posts) {
                     $post = $posts[0];
                     $id = $post->ID;
                 } else {
-                    return '<div class="alert alert-danger">' . sprintf(__('Es konnte kein Kontakteintrag mit dem angegebenen Titel %s gefunden werden. Versuchen Sie statt dessen die Angabe der ID des Kontakteintrags.', 'fau-person'), $slug) . '</div>';
+                    return '<div class="alert alert-danger">' . sprintf(__('We could not find any entry with the given search term %s. Try to use the ID of the contact information instead.', 'fau-person'), esc_html($slug)) . '</div>';
                 }
             }
         }
@@ -143,8 +143,9 @@ class Kontakt extends Shortcodes
             $number = count($list_ids);
             $i = 1;
             foreach ($list_ids as $value) {
-                $post = get_post($value);
-                if ($post && $post->post_type == 'person') {
+                // Nur veröffentlichte Kontakte ausgeben (C6). Nicht öffentliche
+                // Kontakte erhalten dieselbe Meldung wie nicht vorhandene.
+                if (Data::is_published_contact($value)) {
 
                     switch ($format) {
                         case 'liste':
@@ -182,7 +183,7 @@ class Kontakt extends Shortcodes
                     }
                     $i++;
                 } else {
-                    $content .= sprintf(__('Es konnte kein Kontakteintrag mit der angegebenen ID %s gefunden werden.', 'fau-person'), $value);
+                    $content .= sprintf(__('We could not find any entry with the given search term %s.', 'fau-person'), esc_html($value));
                 }
             }
 
@@ -203,8 +204,10 @@ class Kontakt extends Shortcodes
                 default:
             }
 
-            // Cache
-            Cache::update($content, $arguments, $displayfield);
+            // Cache mit den enthaltenen Kontakten als Abhängigkeit speichern
+            Cache::update($content, $arguments, $displayfield, '', [
+                'ids' => self::collectContactIds($list_ids),
+            ]);
 
             return $content;
         }
@@ -213,14 +216,15 @@ class Kontakt extends Shortcodes
     public static function shortcode_kontaktListe($atts, $content = null)
     {
 
-        $defaults = getShortcodeDefaults('kontaktliste');
+        $defaults = Config::getShortcodeDefaults('kontaktliste');
         $arguments = shortcode_atts($defaults, $atts);
         $arguments = self::translate_parameters($arguments);
         $displayfield = Data::get_display_field($arguments['format'], $arguments['show'], $arguments['hide']);
         $limit = (!empty($atts['unlimited']) ? -1 : 100);
 
-        // Cache
-        if (empty($atts['nocache'])) {
+        // Cache: nicht lesen bei nocache oder, je nach Einstellung, für angemeldete Benutzer.
+        // Gespeichert wird die neu erzeugte Ausgabe trotzdem.
+        if (empty($atts['nocache']) && !Cache::skipForCurrentUser()) {
             $content = Cache::get($arguments, $displayfield, $limit);
             if (!empty($content)) {
                 Main::enqueueForeignThemes();
@@ -349,13 +353,16 @@ class Kontakt extends Shortcodes
                 default:
             }
 
-            // Cache
-            Cache::update($content, $arguments, $displayfield, $limit);
+            // Cache mit Kategorie und enthaltenen Kontakten als Abhängigkeit speichern
+            Cache::update($content, $arguments, $displayfield, $limit, [
+                'ids' => self::collectContactIds($posts),
+                'cats' => [$arguments['category']],
+            ]);
         } else {
             if (is_object($category)) {
-                $content = '<p>' . sprintf(__('Es konnten keine Kontakte in der Kategorie %s gefunden werden.', 'fau-person'), $category->slug) . '</p>';
+                $content = '<p>' . sprintf(__('We could not find any entry in the category %s.', 'fau-person'), esc_html($category->slug)) . '</p>';
             } else {
-                $content = '<p>' . sprintf(__('Die Kategorie %s konnte leider nicht gefunden werden.', 'fau-person'), $atts['category']) . '</p>';
+                $content = '<p>' . sprintf(__('Category %s could not be found.', 'fau-person'), esc_html($atts['category'])) . '</p>';
             }
         }
 
@@ -363,6 +370,36 @@ class Kontakt extends Shortcodes
     }
 
     // Copies old direkt paraneters of the shortcode into show/hide-Parameter
+    /**
+     * Liefert die IDs der ausgegebenen Kontakte samt ihrer verknüpften Kontakte.
+     *
+     * Die verknüpften Kontakte werden in der Ausgabe mit angezeigt, daher hängt
+     * der Cache-Eintrag auch von ihnen ab.
+     *
+     * @param array $ids Kontakt-IDs.
+     * @return int[]
+     */
+    private static function collectContactIds($ids) {
+        $result = [];
+        foreach ((array) $ids as $id) {
+            $id = absint($id);
+            if ($id === 0) {
+                continue;
+            }
+            $result[$id] = $id;
+            $connections = get_post_meta($id, 'fau_person_connection_id', true);
+            if (is_array($connections)) {
+                foreach ($connections as $connectionId) {
+                    $connectionId = absint($connectionId);
+                    if ($connectionId > 0) {
+                        $result[$connectionId] = $connectionId;
+                    }
+                }
+            }
+        }
+        return array_values($result);
+    }
+
     private static function translate_parameters($arguments)
     {
         if (!isset($arguments)) {
@@ -467,7 +504,7 @@ class Kontakt extends Shortcodes
         $this->settings['id']['type'] = 'string';
         $this->settings['id']['items'] = array('type' => 'text');
         $this->settings['id']['values'] = array();
-        $this->settings['id']['values'][] = ['id' => '', 'val' => __('-- Alle --', 'fau-person')];
+        $this->settings['id']['values'][] = ['id' => '', 'val' => __('-- All --', 'fau-person')];
 
         $aPerson = get_posts(array('posts_per_page' => -1, 'post_type' => 'person', 'orderby' => 'title', 'order' => 'ASC'));
         foreach ($aPerson as $person) {
@@ -483,7 +520,7 @@ class Kontakt extends Shortcodes
         $this->settings['category']['type'] = 'string';
         $this->settings['category']['items'] = array('type' => 'text');
         $this->settings['category']['values'] = array();
-        $this->settings['category']['values'][] = ['id' => '', 'val' => __('-- Alle --', 'fau-person')];
+        $this->settings['category']['values'][] = ['id' => '', 'val' => __('-- All --', 'fau-person')];
 
         $aTerms = get_terms(array('taxonomy' => 'persons_category', 'hide_empty' => false));
         foreach ($aTerms as $term) {
@@ -512,8 +549,13 @@ class Kontakt extends Shortcodes
         wp_register_script(
             $editor_script,
             plugins_url($js, __FILE__),
+            // WordPress-Pakete, die der gebündelte Block-Code (src/js/lib/gutenberg.js) nutzt.
             array(
-                'RRZE-Gutenberg',
+                'wp-blocks',
+                'wp-element',
+                'wp-block-editor',
+                'wp-components',
+                'wp-server-side-render',
             ),
             null
         );
