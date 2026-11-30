@@ -2,9 +2,6 @@
 
 namespace FAU_Person;
 
-use function FAU_Person\Config\getSocialMediaList;
-use function FAU_Person\Config\getUnivISKeyFields;
-use FAU_Person\UnivIS\Data as UnivIS_Data;
 use FAU_Person\UnivIS\Sanitizer;
 
 defined('ABSPATH') || exit;
@@ -32,21 +29,6 @@ class Data {
             }
         }
         return $viewopt;
-    }
-
-    private static function get_nested_value($data, array $path, $default = null) {
-        $current = $data;
-
-        foreach ($path as $segment) {
-            if (is_array($current) && array_key_exists($segment, $current)) {
-                $current = $current[$segment];
-                continue;
-            }
-
-            return $default;
-        }
-
-        return $current;
     }
 
     private static function format_contact_list_name($postId, $name) {
@@ -156,34 +138,32 @@ class Data {
             }
             // Für Auswahlfeld bei verknüpften Kontakten
             if ($connection) {
-                $contactselect = array('0' => __('Kein Kontakt ausgewählt.', 'fau-person')) + $contactselect;
+                $contactselect = array('0' => __('Select the type of contact', 'fau-person')) + $contactselect;
             }
         } else {
             // falls noch keine Kontakte vorhanden sind
-            $contactselect[0] = __('Noch keine Kontakte eingepflegt.', 'fau-person');
+            $contactselect[0] = __('No contacts have been added yet.', 'fau-person');
         }
         return $contactselect;
     }
 
-    public static function get_standortdata() {
-        $standortselect = [];
-        $args = array(
-            'post_type' => 'standort',
-            'numberposts' => -1,
-        );
-
-        $standortlist = get_posts($args);
-        if ($standortlist) {
-            foreach ($standortlist as $key => $value) {
-                $standortlist[$key] = (array) $standortlist[$key];
-                $standortselect[$standortlist[$key]['ID']] = $standortlist[$key]['post_title'];
-            }
-            asort($standortselect);
-            $standortselect = array('0' => __('Kein Standort ausgewählt.', 'fau-person')) + $standortselect;
-        } else {
-            $standortselect[0] = __('Noch kein Standort eingepflegt.', 'fau-person');
+    /**
+     * Prüft, ob ein Kontakt öffentlich ausgegeben werden darf.
+     *
+     * Nur veröffentlichte Kontakte (Status „publish“) werden in Shortcodes,
+     * Blöcken, Widgets und als verknüpfte Kontakte ausgegeben. Entwürfe, private,
+     * geplante und gelöschte Kontakte bleiben verborgen.
+     *
+     * @param int|string $id ID des Kontakts.
+     * @return bool
+     */
+    public static function is_published_contact($id) {
+        $id = absint($id);
+        if ($id === 0) {
+            return false;
         }
-        return $standortselect;
+        $post = get_post($id);
+        return $post instanceof \WP_Post && $post->post_type === 'person' && $post->post_status === 'publish';
     }
 
     public static function get_default_fau_person_typ() {
@@ -197,34 +177,6 @@ class Data {
         return $default_fau_person_typ;
     }
 
-    //gibt die Werte des Standorts an, für Standort-Synchronisation $edfaults=1
-    public static function get_fields_standort($id, $standort_id, $defaults)  {
-        $standort_sync = 0;
-        $fields = array();
-        if ($standort_id) {
-            $standort_sync = 1;
-        }
-        $fields_standort = array(
-            'streetAddress' => '',
-            'postalCode' => '',
-            'addressLocality' => '',
-            'addressCountry' => '',
-        );
-
-        foreach ($fields_standort as $key => $value) {
-            if ($standort_sync) {
-                $value = self::sync_standort($id, $standort_id, $key, $defaults);
-            } else {
-                if ($defaults) {
-                    $value = '<p class="cmb2-metabox-description">' . __('Im Standort ist hierfür kein Wert hinterlegt.', 'fau-person') . '</p>';
-                } elseif ($id) {
-                    $value = get_post_meta($id, 'fau_person_' . $key, true);
-                }
-            }
-            $fields[$key] = $value;
-        }
-        return $fields;
-    }
     public static function get_more_link($targeturl, $screenreadertext = '', $class = 'person-info-more', $withdiv = true, $linktitle = '')  {
         if ((!isset($targeturl)) || empty($targeturl)) {
             return;
@@ -255,7 +207,7 @@ class Data {
         if ((isset($viewopts['view_kontakt_linktext'])) && (!empty($viewopts['view_kontakt_linktext']))) {
             $res .= esc_html($viewopts['view_kontakt_linktext']);
         } else {
-            $res .= __('Profil aufrufen', 'fau-person');
+            $res .= __('Load profile', 'fau-person');
         }
         if (!empty($screenreadertext)) {
             $res .= ' <span class="screen-reader-text">' . $screenreadertext . '</span>';
@@ -265,41 +217,6 @@ class Data {
             $res .= '</div>';
         }
         return $res;
-    }
-
-    // $id = ID des Personeneintrags,
-    // $standort_id = ID des Standorteintrags,
-    // $fau_person_var = Bezeichnung des Feldes im Personenplugin,
-    // $defaults = Default-Wert 1 für Ausgabe der hinterlegten Werte im Personeneingabeformular
-    public static function sync_standort($id, $standort_id, $fau_person_var, $defaults)  {
-        $value = get_post_meta($standort_id, 'fau_person_' . $fau_person_var, true);
-        //wird benötigt, falls jeder einzelne Wert abgefragt werden soll
-        if ($defaults) {
-            if (!empty($value)) {
-                $val = '<p class="cmb2-metabox-description">' . __('Von Standort angezeigter Wert:', 'fau-person') . ' <code>' . $value . '</code></p>';
-            } else {
-                $val = '<p class="cmb2-metabox-description">' . __('Im Standort ist hierfür kein Wert hinterlegt.', 'fau-person') . '</p>';
-            }
-        } else {
-            if (!empty($value) && get_post_meta($id, 'fau_person_standort_sync', true)) {
-                $val = $value;
-            } else {
-                $val = get_post_meta($id, 'fau_person_' . $fau_person_var, true);
-            }
-        }
-        return $val;
-    }
-
-    public static function get_standort_defaults($id = 0)
-    {
-        $post = get_post($id);
-        if (!is_null($post) && $post->post_type === 'person' && get_post_meta($id, 'fau_person_standort_id', true)) {
-            $standort_id = get_post_meta($id, 'fau_person_standort_id', true);
-            $standort_default = self::get_fields_standort($id, $standort_id, 1);
-            return $standort_default;
-        } else {
-            return self::get_fields_standort(0, 0, 0);
-        }
     }
 
     // Sortierung eines Arrays mit Objekten (z.B. bei einer Kategorie) alphabetisch nach Titel oder Nachname, je nach Typ
@@ -378,7 +295,8 @@ class Data {
         $res = '';
         $imagedata = array();
         $fields = self::get_kontakt_data($id);
-        $alttext = esc_attr($fields['kontakt_title']);
+        // Escaping erfolgt bei der Ausgabe in Schema::create_Image().
+        $alttext = $fields['kontakt_title'];
         $targetlink = '';
 
         $imagedata['alt'] = $alttext;
@@ -436,7 +354,7 @@ class Data {
     }
 
     public static function get_description($id = 0, $format = 'page', $fields = array()) {
-        if ($id = 0) {
+        if (absint($id) === 0) {
             return;
         }
         if (($format == 'sidebar') || ($format == 'kompakt')) {
@@ -615,7 +533,7 @@ class Data {
 
         if (isset($display['link']) && (!empty($display['link']))) {
             $morelink = self::get_morelink_url($data, $viewopts);
-            $screenreaderlink = __('Details zu', 'fau-person') . ' ' . Schema::create_NameforAttributs($data);
+            $screenreaderlink = __('Details for', 'fau-person') . ' ' . Schema::create_NameforAttributs($data);
             $morecontent .= self::get_more_link($morelink, $screenreaderlink);
         }
 
@@ -1074,7 +992,7 @@ class Data {
         $content .= '</div>';
 
         if (!empty($data['description']) && isset($display['description'])) {
-            $content .= '<div class="person-info-description"><span class="screen-reader-text">' . __('Beschreibung', 'fau-person') . ': </span><span itemprop="description">' . $data['description'] . '</span></div>' . "\n";
+            $content .= '<div class="person-info-description"><span class="screen-reader-text">' . __('Description', 'fau-person') . ': </span><span itemprop="description">' . $data['description'] . '</span></div>' . "\n";
         }
 
         if ((!empty($data['connection_text']) || !empty($data['connection_options']) || !empty($data['connections'])) && isset($display['ansprechpartner']) && $display['ansprechpartner'] == true) {
@@ -1213,7 +1131,7 @@ class Data {
          * Sonderbehandlung für Gruppenfilter, bei denen sonst Infos wegfallen
          */
         if ((isset($filter['socialmedia'])) && ($filter['socialmedia'])) {
-            $list = getSocialMediaList();
+            $list = Config::getSocialMediaList();
             foreach ($list as $key => $value) {
                 $datakey = $key . "_url";
                 if (isset($input[$datakey])) {
@@ -1259,140 +1177,11 @@ class Data {
         return $res;
     }
 
-    public static function create_fau_standort($id, $showfields, $titletag = 'h2') {
-        if (!isset($id)) {
-            return;
-        }
-        $id = sanitize_key($id);
-        if (!is_array($showfields)) {
-            return;
-        }
-        $fields = self::get_fields($id, get_post_meta($id, 'fau_person_univis_id', true), 0);
-        $permalink = get_permalink($id);
-
-        if (isset($showfields['kurzbeschreibung']) && ($showfields['kurzbeschreibung'])) {
-            $excerpt = get_post_field('post_excerpt', $id);
-            $fields['description'] = $excerpt;
-        }
-        if (isset($showfields['adresse']) && ($showfields['adresse'])) {
-            $schemaadr = true;
-        } else {
-            $schemaadr = false;
-        }
-        $schema = Schema::create_Place($fields, 'location', '', 'div', true, $schemaadr);
-
-        $title = '';
-        if (isset($showfields['title']) && ($showfields['title'])) {
-            if (!empty(get_the_title($id))) {
-                $title .= get_the_title($id);
-            }
-        }
-
-        $content = '<div class="fau-person standort" itemscope itemtype="http://schema.org/Organization">';
-        if (!empty($title)) {
-            $content .= '<' . $titletag . ' itemprop="name">';
-            if (isset($showfields['permalink']) && ($showfields['permalink']) && ($permalink)) {
-                $content .= '<a href="' . $permalink . '">';
-            }
-            $content .= $title;
-            if (isset($showfields['permalink']) && ($showfields['permalink']) && ($permalink)) {
-                $content .= '</a>';
-            }
-            $content .= '</' . $titletag . '>';
-        }
-
-        if (!empty($schema)) {
-            $content .= $schema;
-        }
-
-        if (isset($showfields['bild']) && ($showfields['bild']) && has_post_thumbnail($id)) {
-            $content .= Data::create_kontakt_image($id, 'full', "standort-image", false, false, '');
-        }
-
-        if (isset($showfields['content']) && ($showfields['content'])) {
-            $post = get_post($id);
-            if ($post && $post->post_content) {
-                $content .= '<div class="content">' . $post->post_content . '</div>';
-            }
-        }
-        $content .= '</div>';
-        return $content;
-    }
-
-    public static function create_fau_standort_plain($id, $showfields, $titletag = '')  {
-        if (!isset($id)) {
-            return;
-        }
-        $id = sanitize_key($id);
-        if (!is_array($showfields)) {
-            return;
-        }
-        $fields = self::get_fields($id, get_post_meta($id, 'fau_person_univis_id', true), 0);
-        $permalink = get_permalink($id);
-
-        if (isset($showfields['kurzbeschreibung']) && ($showfields['kurzbeschreibung'])) {
-            $excerpt = get_post_field('post_excerpt', $id);
-            $fields['description'] = $excerpt;
-        }
-        if (isset($showfields['adresse']) && ($showfields['adresse'])) {
-            $schemaadr = true;
-        } else {
-            $schemaadr = false;
-        }
-        $schema = Schema::create_Place($fields, '', '', 'span', false, $schemaadr);
-
-        $title = '';
-        if (isset($showfields['title']) && ($showfields['title'])) {
-            if (!empty(get_the_title($id))) {
-                $title .= get_the_title($id);
-            }
-        }
-
-        $content = '';
-        if (!empty($title)) {
-            if (!empty($titletag)) {
-                $content .= '<' . $titletag . '>';
-            }
-            if (isset($showfields['permalink']) && ($showfields['permalink']) && ($permalink)) {
-                $content .= '<a href="' . $permalink . '">';
-            }
-            $content .= $title;
-            if (isset($showfields['permalink']) && ($showfields['permalink']) && ($permalink)) {
-                $content .= '</a>';
-            }
-            if (!empty($titletag)) {
-                $content .= '</' . $titletag . '>';
-            }
-        }
-
-        if (!empty($schema)) {
-            $content .= $schema;
-        }
-
-        if (isset($showfields['bild']) && ($showfields['bild']) && has_post_thumbnail($id)) {
-            $content .= Data::create_kontakt_image($id, 'full', "standort-image", false, false, '');
-        }
-
-        if (isset($showfields['content']) && ($showfields['content'])) {
-            $post = get_post($id);
-            if ($post && $post->post_content) {
-                $content .= '<div class="content">' . $post->post_content . '</div>';
-            }
-        }
-        return $content;
-    }
-
     //Legt die in UnivIS hinterlegten Werte in einem Array ab, Feldbezeichnungen
     public static function univis_defaults($id)  {
-        $post = get_post($id);
-        if (!is_null($post) && $post->post_type === 'person' && get_post_meta($id, 'fau_person_univis_id', true)) {
-            $univis_id = get_post_meta($id, 'fau_person_univis_id', true);
-            $univis_default = self::get_fields($id, $univis_id, 1);
-            return $univis_default;
-        } else {
-            $univis_default = getUnivISKeyFields('persons');
-            return $univis_default;
-        }
+        // Die Synchronisation mit UnivIS ist beendet. Es werden nur noch die
+        // leeren Vorgabewerte der Felder geliefert.
+        return Config::getUnivISKeyFields('persons');
     }
 
     // Get Data Cache
@@ -1407,7 +1196,6 @@ class Data {
     private static function set_data_cache($id, $data)  {
         if ((isset($id)) && (isset($data))) {
             $GLOBALS['fau_person_data_cache'][$id] = $data;
-            //    error_log( 'Save Data for id '.$id );
             return $GLOBALS['fau_person_data_cache'][$id];
         }
         return;
@@ -1444,101 +1232,180 @@ class Data {
         return;
     }
 
-    //gibt die Werte der Person an, Inhalte abhängig von UnivIS,
-    //Übergabewerte: ID der Person, UnivIS-ID der Person,
-    //Default-Wert 1 für Ausgabe der hinterlegten Werte im Personeneingabeformular,
+    /**
+     * Liefert eine gespeicherte Telefon-, Mobil- oder Faxnummer im einheitlichen Format.
+     *
+     * @param int    $id  ID des Kontakts.
+     * @param string $key Feldname ohne Präfix.
+     * @return string
+     */
+    private static function get_formatted_phone_number($id, $key) {
+        $phone_number = get_post_meta($id, 'fau_person_' . $key, true);
+        switch (get_post_meta($id, 'fau_person_telephone_select', true)) {
+            case 'erl':
+                return Sanitizer::correct_phone_number($phone_number, 'erl');
+            case 'nbg':
+                return Sanitizer::correct_phone_number($phone_number, 'nbg');
+            default:
+                return Sanitizer::correct_phone_number($phone_number, 'standard');
+        }
+    }
+
+    /**
+     * Formatiert eine Sprechzeit als lesbaren Text.
+     *
+     * Die Wiederholung kann getrennt (lokale Feldgruppe: 'w1' und ['1', '3'])
+     * oder kombiniert ('w1 1,3') übergeben werden.
+     *
+     * @param string       $repeat         Wiederholung, z. B. 'w1'.
+     * @param array|string $repeat_submode Wochentage (1 = Montag) oder leer.
+     * @param string       $starttime      Beginn.
+     * @param string       $endtime        Ende.
+     * @param string       $office         Raum.
+     * @param string|int   $comment        Bemerkung (0 = keine).
+     * @return string
+     */
+    public static function officehours_repeat($repeat, $repeat_submode, $starttime, $endtime, $office, $comment) {
+        $date = array();
+
+        if (!$repeat_submode) {
+            $repeat = strtok($repeat, ' ');
+            $repeat_submode = strtok(' ');
+            $repeat_submode = explode(',', $repeat_submode);
+        }
+
+        if (($repeat) && ($repeat !== '-')) {
+            $dict = array(
+                'd1' => __('Daily', 'fau-person'),
+                'w1' => __('Each week', 'fau-person'),
+                'w2' => __('Every second week', 'fau-person'),
+            );
+
+            if (array_key_exists($repeat, $dict)) {
+                array_push($date, $dict[$repeat]);
+            }
+
+            if (is_array($repeat_submode) && !empty($repeat_submode[0])) {
+                $days_short = array(
+                    1 => __('<abbr title="Monday">Mo</abbr>', 'fau-person'),
+                    2 => __('<abbr title="Tuesday">Tu</abbr>', 'fau-person'),
+                    3 => __('<abbr title="Wednesday">We</abbr>', 'fau-person'),
+                    4 => __('<abbr title="Thursday">Th</abbr>', 'fau-person'),
+                    5 => __('<abbr title="Friday">Fr</abbr>', 'fau-person'),
+                    6 => __('<abbr title="Saturday">Sa</abbr>', 'fau-person'),
+                    7 => __('<abbr title="Sunday">Su</abbr>', 'fau-person')
+                );
+
+                $days_long = array(
+                    1 => __('Monday', 'fau-person'),
+                    2 => __('Tuesday', 'fau-person'),
+                    3 => __('Wednesday', 'fau-person'),
+                    4 => __('Thursday', 'fau-person'),
+                    5 => __('Friday', 'fau-person'),
+                    6 => __('Saturday', 'fau-person'),
+                    7 => __('Sunday', 'fau-person')
+                );
+                foreach ($repeat_submode as $value) {
+                    if (isset($days_short[$value])) {
+                        $days_short[$value] = $days_short[$value] . ',';
+                        array_push($date, $days_short[$value]);
+                    }
+                }
+            }
+        }
+        if ($starttime) {
+            $time = Sanitizer::convert_time($starttime);
+            if ($endtime) {
+                $time .= ' - ' . Sanitizer::convert_time($endtime);
+            }
+            $time = $time . ',';
+            array_push($date, $time);
+        }
+
+        if ($office) {
+            $office = __('Room', 'fau-person') . ' ' . $office . ',';
+            array_push($date, $office);
+        }
+
+        if ($comment !== 0) {
+            array_push($date, $comment);
+        }
+
+        $officehours = implode(' ', $date);
+
+        return $officehours;
+    }
+
+    /**
+     * Liefert die gespeicherten Sprechzeiten als Liste formatierter Texte.
+     *
+     * @param int $id ID des Kontakts.
+     * @return array
+     */
+    private static function get_officehours($id) {
+        $person_officehours = get_post_meta($id, 'fau_person_hoursAvailable_group', true);
+        $officehours = array();
+        if (!empty($person_officehours)) {
+            foreach ($person_officehours as $num => $num_val) {
+                $repeat = isset($person_officehours[$num]['repeat']) ? $person_officehours[$num]['repeat'] : 0;
+                $repeat_submode = isset($person_officehours[$num]['repeat_submode']) ? $person_officehours[$num]['repeat_submode'] : 0;
+                $starttime = isset($person_officehours[$num]['starttime']) ? $person_officehours[$num]['starttime'] : 0;
+                $endtime = isset($person_officehours[$num]['endtime']) ? $person_officehours[$num]['endtime'] : 0;
+                $office = isset($person_officehours[$num]['office']) ? $person_officehours[$num]['office'] : 0;
+                $comment = isset($person_officehours[$num]['comment']) ? $person_officehours[$num]['comment'] : 0;
+                $officehours[] = self::officehours_repeat($repeat, $repeat_submode, $starttime, $endtime, $office, $comment);
+            }
+        }
+        return $officehours;
+    }
+
+    //gibt die lokal gespeicherten Werte der Person zurück,
+    //Übergabewerte: ID der Person, (frühere UnivIS-ID, wird nicht mehr ausgewertet),
+    //(früherer Default-Schalter, wird nicht mehr ausgewertet),
     //$ignore_connection=1 wenn die verknüpften Kontakte einer Person ignoriert werden sollen (z.B. wenn die Person selbst schon eine verknüpfte Kontaktperson ist)
     public static function get_fields($id, $univis_id, $defaults, $ignore_connection = 0, $setfields = false) {
-        $univis_sync = 0;
-        $person = array();
+        // Die Synchronisation mit UnivIS ist beendet. Es werden nur noch die lokal
+        // gespeicherten Werte gelesen. $univis_id, $defaults und $setfields bleiben
+        // aus Kompatibilität in der Signatur erhalten und werden nicht mehr ausgewertet.
         $connections = [];
-        if ($univis_id) {
-            $person = UnivIS_Data::get_univisdata($univis_id);
-            $univis_sync = 1;
-        }
         $fields = array();
-        // Ab hier Definition aller Feldzuordnungen, $key ist Name der Metaboxen, $value ist Name in UnivIS
-        $fields_univis = array(
-            'department' => 'orgname',
-            'honorificPrefix' => 'title',
-            'honorificSuffix' => 'atitle',
-            'givenName' => 'firstname',
-            'familyName' => 'lastname',
-            'jobTitle' => 'work',
-        );
-        $fields_univis_location = array(
-            'telephone' => 'tel',
-            'mobilePhone' => 'mobile',
-            'pgp' => 'pgp',
-            'faxNumber' => 'fax',
-            'email' => 'email',
-            'url' => 'url',
-            'streetAddress' => 'street',
-            'addressLocality' => 'ort',
-            'workLocation' => 'office',
-        );
-        $fields_univis_officehours = array(
-            'hoursAvailable_group' => 'officehours',
-        );
-        // Die Detailfelder zu den Sprechzeiten
-        $subfields_univis_officehours = array(
-            /* von der UnivIS-Doku:
-             * repeat mode is encoded in a string
-             * syntax: <modechar><numbers><space><args>
-             * mode  description
-             * d     daily
-             * w     weekly
-             * m     monthly
-             * y     yearly
-             * b     block
-             * numbers: number of skips between repeats
-             * example:  "d2":      every second day
-             * weekly and monthly have additional arguments:
-             * weekly: argument is comma-separated list of weekdays where event is repeated
-             * example:  "w3 1,2":  every third week on Monday and Tuesday
-             * also possible: „we“ and „wo"
-             * e = even calender week
-             * o = odd calender week
-             * monthly: argument has syntax "<submodechar><numbers>"
-             * submode description
-             * d       monthly by date
-             * w       monthly by week
-             * numbers: monthly by date: number of day (1-31)
-             * monthly by week: number of week (1-5,e,o))
-             * special case: 5 = last week of month
-             * examples:  "m1 d23": on the 23rd day of every month
-             * "m2 w5":  in the last week of every second month
-             * Laut UnivIS-Live-Daten werden für die Sprechzeiten aber nur wöchentlich an verschiedenen Tagen, 2-wöchentlich und täglich verwendet. Sollte noch was anderes benötigt werden, muss nachprogrammiert werden.
-             */
-            'comment' => 'comment',
-            'endtime' => 'endtime',
-            'repeat' => 'repeat',
-            //'repeat_mode' => 'repeat_mode',
-            'repeat_submode' => '',
-            'office' => 'office',
-            'starttime' => 'starttime',
-        );
-        $fields_univis_orgunits = array(
-            'worksFor' => 'orgunit',
-        );
 
-        /*
-         * Felder, die nur aus FAU Person kommen und nicht aus UnivIS:
-         */
+        // Einfache Textfelder, in der Reihenfolge der bisherigen Ausgabe.
+        $fields_text = array(
+            'department',
+            'honorificPrefix',
+            'honorificSuffix',
+            'givenName',
+            'familyName',
+            'jobTitle',
+        );
+        // Kontaktfelder; Telefonnummern werden für die Anzeige vereinheitlicht.
+        $fields_location = array(
+            'telephone',
+            'mobilePhone',
+            'pgp',
+            'faxNumber',
+            'email',
+            'url',
+            'streetAddress',
+            'addressLocality',
+            'workLocation',
+        );
+        $fields_phone = array(
+            'telephone',
+            'mobilePhone',
+            'faxNumber',
+        );
         $fields_fauperson = array(
-            'contactPoint' => '',
-            'typ' => '',
-            'alternateName' => '',
-            'addressCountry' => '',
-            'link' => '',
-            'hoursAvailable_text' => '',
-            'hoursAvailable' => '',
-            'description' => '',
-            'small_description' => '',
-        );
-
-        $fields_exception = array(
-            'postalCode' => '',
+            'contactPoint',
+            'typ',
+            'alternateName',
+            'addressCountry',
+            'link',
+            'hoursAvailable_text',
+            'hoursAvailable',
+            'description',
+            'small_description',
         );
         $fields_connection = array( // hier alle Felder ergänzen, die für die Anzeige der verknüpften Kontakte benötigt werden
             'connection_text' => '',
@@ -1563,173 +1430,33 @@ class Data {
             'connection_nr' => 'nr',
             'connection_link' => 'link',
         );
-        foreach ($fields_univis as $key => $value) {
-            if ($univis_sync && array_key_exists($value, $person)) {
-                if ($value == 'orgname') {
-                    $language = get_locale();
-                    if (strpos($language, 'en_') === 0 && array_key_exists('orgname_en', $person)) {
-                        $value = 'orgname_en';
-                    } else {
-                        $value = 'orgname';
-                    }
-                }
-                $value = UnivIS_Data::sync_univis($id, $person, $key, $value, $defaults);
-            } else {
-                if ($defaults) {
-                    $value = '<p class="cmb2-metabox-description">' . __('In UnivIS ist hierfür kein Wert hinterlegt.', 'fau-person') . '</p>';
-                } else {
-                    $value = get_post_meta($id, 'fau_person_' . $key, true);
-                }
-            }
-            if (($setfields) && (!isset($value))) {
-                $value = '';
-            }
-            $fields[$key] = $value;
-        }
-        foreach ($fields_univis_location as $key => $value) {
-            $person_location = self::get_nested_value($person, ['locations', 0, 'location', 0], null);
-
-            if ($univis_sync && is_array($person_location)) {
-                if (($key == 'telephone' || $key == 'faxNumber' || $key == 'mobilePhone') && !$defaults) {
-                    $phone_number = UnivIS_Data::sync_univis($id, $person_location, $key, $value, $defaults);
-                    switch (get_post_meta($id, 'fau_person_telephone_select', true)) {
-                        case 'erl':
-                            $value = Sanitizer::correct_phone_number($phone_number, 'erl');
-                            break;
-                        case 'nbg':
-                            $value = Sanitizer::correct_phone_number($phone_number, 'nbg');
-                            break;
-                        default:
-                            $value = Sanitizer::correct_phone_number($phone_number, 'standard');
-                            break;
-                    }
-                } else {
-                    $value = UnivIS_Data::sync_univis($id, $person_location, $key, $value, $defaults);
-                }
-            } else {
-                if ($defaults) {
-                    $value = '<p class="cmb2-metabox-description">' . __('In UnivIS ist hierfür kein Wert hinterlegt.', 'fau-person') . '</p>';
-                } else {
-                    if ($key == 'telephone' || $key == 'faxNumber' || $key == 'mobilePhone') {
-                        $phone_number = get_post_meta($id, 'fau_person_' . $key, true);
-                        switch (get_post_meta($id, 'fau_person_telephone_select', true)) {
-                            case 'erl':
-                                $value = Sanitizer::correct_phone_number($phone_number, 'erl');
-                                break;
-                            case 'nbg':
-                                $value = Sanitizer::correct_phone_number($phone_number, 'nbg');
-                                break;
-                            default:
-                                $value = Sanitizer::correct_phone_number($phone_number, 'standard');
-                                break;
-                        }
-                    } else {
-                        $value = get_post_meta($id, 'fau_person_' . $key, true);
-                    }
-                }
-            }
-            //add_action( 'admin_notices', array( 'FAU_Person', 'admin_notice_phone_number' ) );
-            $fields[$key] = $value;
+        foreach ($fields_text as $key) {
+            $fields[$key] = get_post_meta($id, 'fau_person_' . $key, true);
         }
 
-        foreach ($fields_univis_officehours as $key => $value) {
-            // ist eine UnivIS-ID vorhanden?
-            switch ($univis_sync) {
-                case true:
-                    $person_officehours = self::get_nested_value($person, ['officehours', 0, 'officehour'], null);
-                    if (is_array($person_officehours)) { // sind in UnivIS überhaupt Sprechzeiten hinterlegt?
-                        if (get_post_meta($id, 'fau_person_univis_sync', true) || $defaults) { // ist der Haken zur Synchronisation da bzw. werden die UnivIS-Werte für das Backend abgefragt
-                            $officehours = array();
-                            foreach ($person_officehours as $num => $num_val) {
-                                $repeat = isset($person_officehours[$num]['repeat']) ? $person_officehours[$num]['repeat'] : 0;
-                                $repeat_submode = isset($person_officehours[$num]['repeat_submode']) ? $person_officehours[$num]['repeat_submode'] : 0;
-                                $starttime = isset($person_officehours[$num]['starttime']) ? $person_officehours[$num]['starttime'] : 0;
-                                $endtime = isset($person_officehours[$num]['endtime']) ? $person_officehours[$num]['endtime'] : 0;
-                                $office = isset($person_officehours[$num]['office']) ? $person_officehours[$num]['office'] : 0;
-                                $comment = isset($person_officehours[$num]['comment']) ? $person_officehours[$num]['comment'] : 0;
-                                $officehour = UnivIS_Data::officehours_repeat($repeat, $repeat_submode, $starttime, $endtime, $office, $comment);
-                                array_push($officehours, $officehour);
-                            }
-                            if ($defaults) {
-                                $value = implode(',', $officehours);
-                                $officehours = '<p class="cmb2-metabox-description">' . __('Aus UnivIS angezeigter Wert:', 'fau-person') . ' <code>' . $value . '</code></p>';
-                            }
-                            break;
-                        }
-                    } elseif ($defaults) { // in UnivIS stehen keine Sprechzeiten
-
-                        $officehours = '<p class="cmb2-metabox-description">' . __('In UnivIS ist hierfür kein Wert hinterlegt.', 'fau-person') . '</p>';
-                        break;
-                    }
-                default: // keine UnivIS-ID da bzw. kein Haken bei Datenanzeige aus UnivIS => die Feldinhalte werden ausgegeben
-                    $person_officehours = get_post_meta($id, 'fau_person_hoursAvailable_group', true);
-                    $officehours = array();
-                    if (!empty($person_officehours)) {
-                        foreach ($person_officehours as $num => $num_val) {
-                            $repeat = isset($person_officehours[$num]['repeat']) ? $person_officehours[$num]['repeat'] : 0;
-                            $repeat_submode = isset($person_officehours[$num]['repeat_submode']) ? $person_officehours[$num]['repeat_submode'] : 0;
-                            $starttime = isset($person_officehours[$num]['starttime']) ? $person_officehours[$num]['starttime'] : 0;
-                            $endtime = isset($person_officehours[$num]['endtime']) ? $person_officehours[$num]['endtime'] : 0;
-                            $office = isset($person_officehours[$num]['office']) ? $person_officehours[$num]['office'] : 0;
-                            $comment = isset($person_officehours[$num]['comment']) ? $person_officehours[$num]['comment'] : 0;
-                            $officehour = UnivIS_Data::officehours_repeat($repeat, $repeat_submode, $starttime, $endtime, $office, $comment);
-                            array_push($officehours, $officehour);
-                        }
-                    }
+        foreach ($fields_location as $key) {
+            if (in_array($key, $fields_phone, true)) {
+                $fields[$key] = self::get_formatted_phone_number($id, $key);
+            } else {
+                $fields[$key] = get_post_meta($id, 'fau_person_' . $key, true);
             }
-            $fields[$key] = $officehours;
         }
 
-        foreach ($fields_univis_orgunits as $key => $value) {
-            $language = get_locale();
-            if (strpos($language, 'en_') === 0 && array_key_exists('orgunit_ens', $person)) {
-                $orgunit = 'orgunit_en';
-                $orgunits = 'orgunit_ens';
-            } else {
-                $orgunit = 'orgunit';
-                $orgunits = 'orgunits';
-            }
-            $person_orgunits = self::get_nested_value($person, [$orgunits, 0, $orgunit], null);
+        $fields['hoursAvailable_group'] = self::get_officehours($id);
+        $fields['worksFor'] = get_post_meta($id, 'fau_person_worksFor', true);
 
-            if (is_array($person_orgunits)) {
-                $i = count($person_orgunits);
-                if ($i > 1) {
-                    $i = count($person_orgunits) - 2;
-                }
-                $value = UnivIS_Data::sync_univis($id, $person_orgunits, $key, $i, $defaults);
-            } else {
-                if ($defaults) {
-                    $value = '<p class="cmb2-metabox-description">' . __('In UnivIS ist hierfür kein Wert hinterlegt.', 'fau-person') . '</p>';
-                } else {
-                    $value = get_post_meta($id, 'fau_person_' . $key, true);
-                }
-            }
-            $fields[$key] = $value;
-        }
-        foreach ($fields_fauperson as $key => $value) {
-            $value = get_post_meta($id, 'fau_person_' . $key, true);
-            $fields[$key] = $value;
+        foreach ($fields_fauperson as $key) {
+            $fields[$key] = get_post_meta($id, 'fau_person_' . $key, true);
         }
 
         $SocialMedia = Schema::get_SocialMediaList();
         foreach ($SocialMedia as $key => $value) {
             $datakey = $key . "_url";
-            $value = get_post_meta($id, 'fau_person_' . $datakey, true);
-            $fields[$datakey] = $value;
+            $fields[$datakey] = get_post_meta($id, 'fau_person_' . $datakey, true);
         }
 
-        foreach ($fields_exception as $key => $value) {
-            if ($key == 'postalCode') {
-                $personLocationPostal = self::get_nested_value($person, ['locations', 0, 'location', 0, 'ort'], null);
+        $fields['postalCode'] = get_post_meta($id, 'fau_person_postalCode', true);
 
-                if (get_post_meta($id, 'fau_person_univis_sync', true) && $personLocationPostal !== null) {
-                    $value = '';
-                } else {
-                    $value = get_post_meta($id, 'fau_person_' . $key, true);
-                }
-            }
-            $fields[$key] = $value;
-        }
         if (!$ignore_connection) {
             $connections = get_post_meta($id, 'fau_person_connection_id', true);
         }
@@ -1738,6 +1465,10 @@ class Data {
             $connection = array();
             $connection_fields = [];
             foreach ($connections as $ckey => $cvalue) {
+                // Nicht veröffentlichte verknüpfte Kontakte nicht ausgeben.
+                if (!self::is_published_contact($cvalue)) {
+                    continue;
+                }
                 $connection_fields[$ckey] = self::get_fields($cvalue, get_post_meta($cvalue, 'fau_person_univis_id', true), 0, 1);
                 $connection_fields[$ckey]['nr'] = $cvalue;
             }
@@ -1755,10 +1486,6 @@ class Data {
             $fields['connections'] = $connection;
         }
 
-        if (get_post_meta($id, 'fau_person_standort_sync', true) && get_post_meta($id, 'fau_person_standort_id', true)) {
-            $fields_standort = self::get_fields_standort($id, get_post_meta($id, 'fau_person_standort_id', true), 0);
-            $fields = array_merge($fields, $fields_standort);
-        }
         return $fields;
     }
 

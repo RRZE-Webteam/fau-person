@@ -17,3 +17,9 @@ composer.lock
 tmp
 .sass-cache*
 img/logos/Browse.plb
+
+### LLM workbook ###
+LLM-WORKBOOK.md
+### Source Maps (nur Dev-Build) ###
+/css/*.map
+/js/*.map

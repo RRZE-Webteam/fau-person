@@ -4,8 +4,8 @@
 Plugin Name:        FAU Person
 Plugin URI:         https://github.com/RRZE-Webteam/fau-person
 GitHub Plugin URI:  https://github.com/RRZE-Webteam/fau-person
-Description:        Visitenkarten-Plugin für FAU Webauftritte
-Version:            3.10.10
+Description:        Contact Card Plugin for FAU Websites
+Version:            3.11.0
 Author:             RRZE-Webteam
 License:            GPLv3 or later
 Text Domain:        fau-person
@@ -19,10 +19,8 @@ namespace FAU_Person;
 defined('ABSPATH') || exit;
 
 use FAU_Person\Main;
-use function FAU_Person\Config\getConstants;
 
 // Laden der Konfigurationsdatei
-require_once __DIR__ . '/config/config.php';
 require_once __DIR__ . '/compatibility.php';
 
 // CMB2 bleibt eine externe Laufzeitabhängigkeit.
@@ -74,15 +72,14 @@ function loadTextdomain() {
  * Überprüft die Systemvoraussetzungen.
  */
 function systemRequirements() {
-    $constants = getConstants();
-    $phpVersion = $constants['RRZE_PHP_VERSION'];
-    $wpVersion = $constants['RRZE_WP_VERSION'];
+    $phpVersion = Config::get('RRZE_PHP_VERSION');
+    $wpVersion = Config::get('RRZE_WP_VERSION');
     $error = '';
     if (version_compare(PHP_VERSION, $phpVersion, '<')) {
-        /* Übersetzer: 1: aktuelle PHP-Version, 2: erforderliche PHP-Version */
+        /* translators: 1: current PHP version, 2: required PHP version */
         $error = sprintf(__('The server is running PHP version %1$s. The Plugin requires at least PHP version %2$s.', 'fau-person'), PHP_VERSION, $phpVersion);
     } elseif (version_compare($GLOBALS['wp_version'], $wpVersion, '<')) {
-        /* Übersetzer: 1: aktuelle WP-Version, 2: erforderliche WP-Version */
+        /* translators: 1: current WordPress version, 2: required WordPress version */
         $error = sprintf(__('The server is running WordPress version %1$s. The Plugin requires at least WordPress version %2$s.', 'fau-person'), $GLOBALS['wp_version'], $wpVersion);
     }
     return $error;
@@ -110,6 +107,7 @@ function activation() {
  * Wird durchgeführt, nachdem das Plugin deaktiviert wurde.
  */
 function deactivation() {
+    Upgrade::clearScheduledEvents();
     fau_person_remove_caps();
     remove_role('person_editor_role');
     flush_rewrite_rules();
@@ -156,7 +154,7 @@ function loaded() {
 function fau_person_remove_caps()
 {
     $roles = array('person_editor_role', 'editor', 'administrator');
-    $caps_person = Config\get_fau_person_capabilities();
+    $caps_person = Config::getCapabilities();
     foreach ($roles as $the_role) {
         $role = get_role($the_role);
         if (isset($role)) {
@@ -170,7 +168,7 @@ function fau_person_remove_caps()
 
 function fau_person_set_caps_to_roles() {
     $roles = array('person_editor_role', 'editor', 'administrator');
-    $caps_person = Config\get_fau_person_capabilities();
+    $caps_person = Config::getCapabilities();
 
     foreach ($roles as $the_role) {
         $role = get_role($the_role);
@@ -202,7 +200,7 @@ function fau_person_set_caps_to_roles() {
 function fau_person_add_kontakteditor_role() {
     add_role(
         'person_editor_role',
-        __('Kontakt-Bearbeiter', 'fau-person'),
+        __('Contact editor', 'fau-person'),
         array(
             'read' => true,
             'edit_posts' => true,

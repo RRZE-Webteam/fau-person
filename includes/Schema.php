@@ -1,7 +1,6 @@
 <?php
 
 namespace FAU_Person;
-use function FAU_Person\Config\getSocialMediaList;
 
 defined('ABSPATH') || exit;
 
@@ -12,7 +11,7 @@ class Schema {
 	 */
 
 	public static function get_SocialMediaList() {
-		return getSocialMediaList(); // Standard-Array für zukünftige Optionen
+		return Config::getSocialMediaList(); // Standard-Array für zukünftige Optionen
 	}
 
 	public static function create_Place($data, $itemprop = 'location', $class = '', $surroundingtag = 'div', $widthbreak = true, $widthaddress = true, $phoneuri = true) {
@@ -109,7 +108,7 @@ class Schema {
 		$res .= ' itemtype="http://schema.org/PostalAddress">';
 
 		if ((isset($data['workLocation'])) && (!empty(trim($data['workLocation'])))) {
-			$res .= '<span class="screen-reader-text">' . __('Raum', 'fau-person') . ': </span>';
+			$res .= '<span class="screen-reader-text">' . __('Room', 'fau-person') . ': </span>';
 			$res .= '<span class="room">' . esc_html($data['workLocation']) . '</span>';
 			$filled = true;
 			if ($widthbreak) {
@@ -339,7 +338,7 @@ class Schema {
 
 		if ((isset($data['telephone'])) && (!empty($data['telephone']))) {
 			$res .= '<' . $liststart . ' class="person-info-phone telephone">';
-			$res .= '<span class="screen-reader-text">' . __('Telefon', 'fau-person') . ': </span>';
+			$res .= '<span class="screen-reader-text">' . __('Phone', 'fau-person') . ': </span>';
 			$number = self::get_sanitized_phone($data['telephone']);
 			$displaynumber = $number;
 			if ($intformat == false) {
@@ -366,7 +365,7 @@ class Schema {
 
 		if ((isset($data['mobilePhone'])) && (!empty($data['mobilePhone']))) {
 			$res .= '<' . $liststart . ' class="person-info-mobile mobilePhone">';
-			$res .= '<span class="screen-reader-text">' . __('Mobil', 'fau-person') . ': </span>';
+			$res .= '<span class="screen-reader-text">' . __('Mobile', 'fau-person') . ': </span>';
 			$number = self::get_sanitized_phone($data['mobilePhone']);
 			$displaynumber = $number;
 			if ($intformat == false) {
@@ -393,7 +392,7 @@ class Schema {
 
 		if ((isset($data['faxNumber'])) && (!empty($data['faxNumber']))) {
 			$res .= '<' . $liststart . ' class="person-info-fax faxNumber">';
-			$res .= '<span class="screen-reader-text">' . __('Faxnummer', 'fau-person') . ': </span>';
+			$res .= '<span class="screen-reader-text">' . __('Fax number', 'fau-person') . ': </span>';
 			$number = self::get_sanitized_phone($data['faxNumber']);
 			$displaynumber = $number;
 			if ($intformat == false) {
@@ -420,7 +419,7 @@ class Schema {
 
 		if ((isset($data['email'])) && (!empty($data['email']))) {
 			$res .= '<' . $liststart . ' class="person-info-email email">';
-			$res .= '<span class="screen-reader-text">' . __('E-Mail', 'fau-person') . ': </span>';
+			$res .= '<span class="screen-reader-text">' . __('Email', 'fau-person') . ': </span>';
 			$res .= '<a itemprop="email" href="mailto:' . self::get_email_uri($data['email']) . '">' . self::get_email_uri($data['email']) . '</a>';
 			$res .= '</' . $liststart . '>';
 			if (($blockstart !== 'ul') && ($addcomma)) {
@@ -437,7 +436,7 @@ class Schema {
 
 		if ((isset($data['url'])) && (!empty($data['url']))) {
 			$res .= '<' . $liststart . ' class="person-info-www url">';
-			$res .= '<span class="screen-reader-text">' . __('Webseite', 'fau-person') . ': </span>';
+			$res .= '<span class="screen-reader-text">' . __('Web page', 'fau-person') . ': </span>';
 			$res .= '<a itemprop="url" href="' . self::get_sanitized_url($data['url']) . '">' . self::get_sanitized_url($data['url']) . '</a>';
 			$res .= '</' . $liststart . '>';
 			if (($blockstart !== 'ul') && ($addcomma)) {
@@ -488,7 +487,7 @@ class Schema {
 				$res .= '<' . $itemel . ' class="' . $iclass . '">' . '<a itemprop="' . $itemprop . '" href="' . $data[$datakey] . '">';
 				$res .= $name;
 				if (!empty($screenreaderadd)) {
-					$res .= '<span class="screen-reader-text">: ' . __('Seite von', 'fau-person') . ' ' . $screenreaderadd . '</span>';
+					$res .= '<span class="screen-reader-text">: ' . __('Page of', 'fau-person') . ' ' . $screenreaderadd . '</span>';
 				}
 				$res .= '</a></' . $itemel . '>';
 				$filled = true;
@@ -584,7 +583,7 @@ class Schema {
 				$res .= '<' . $titletagopeninghours . ' itemprop="name">' . esc_html($hoursAvailable_text) . '</' . $titletagopeninghours . '>';
 			}
 			else {
-				$res .= '<' . $titletagopeninghours . ' itemprop="name">' . __('Sprechzeiten', 'fau-person') . '</' . $titletagopeninghours . '>';
+				$res .= '<' . $titletagopeninghours . ' itemprop="name">' . __('Office hours', 'fau-person') . '</' . $titletagopeninghours . '>';
 			}
 			$res .= $titletagbreak;
 
@@ -726,8 +725,8 @@ class Schema {
 
 			if ((isset($data['alt'])) && (!empty($data['alt']))) {
 				$res .= ' alt="' . esc_attr($data['alt']) . '"';
-			}
-			if ((isset($data['title'])) && (!empty($data['title']))) {
+			} elseif ((isset($data['title'])) && (!empty($data['title']))) {
+				// Titel nur als Ersatz, sonst entstünden zwei alt-Attribute.
 				$res .= ' alt="' . esc_attr($data['title']) . '"';
 			}
 			if ((isset($data['width'])) && (!empty($data['width']))) {

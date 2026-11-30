@@ -2,7 +2,7 @@
 
 
 namespace FAU_Person\Templates;
-use FAU_Person\Helper;
+use FAU_Person\Config;
 
 defined('ABSPATH') || exit;
 
@@ -22,6 +22,17 @@ class Templates
     }
 
 
+    /**
+     * Prüft, ob eines der FAU-Themes aktiv ist (Liste 'fauthemes' in Config).
+     *
+     * @return bool
+     */
+    public static function isFAUTheme() {
+        $themelist = Config::get('fauthemes', []);
+        $activeTheme = wp_get_theme()->get('Name');
+        return in_array($activeTheme, (array) $themelist, true);
+    }
+
     public function onLoaded()
     {
         add_filter('single_template', array($this, 'include_single_template'));
@@ -40,28 +51,11 @@ class Templates
                 $template_path = $theme_file;
             }
             else {
-                if (Helper::isFAUTheme()) {
+                if (self::isFAUTheme()) {
                     $template_path = dirname($this->pluginFile) . '/includes/Templates/single-person-fau-theme.php';
                 }
                 else {
                     $template_path = dirname($this->pluginFile) . '/includes/Templates/single-person.php';
-                }
-            }
-        //}
-        }
-        if ($post->post_type == 'standort') {
-            //if (is_single()) {
-            // checks if the file exists in the theme first,
-            // otherwise serve the file from the plugin
-            if ($theme_file = locate_template(array('single-standort.php'))) {
-                $template_path = $theme_file;
-            }
-            else {
-                if (Helper::isFAUTheme()) {
-                    $template_path = dirname($this->pluginFile) . '/includes/Templates/single-standort-fau-theme.php';
-                }
-                else {
-                    $template_path = dirname($this->pluginFile) . '/includes/Templates/single-standort.php';
                 }
             }
         //}
@@ -86,7 +80,7 @@ class Templates
             }
             else {
 
-                if (Helper::isFAUTheme()) {
+                if (self::isFAUTheme()) {
                     $template_path = dirname($this->pluginFile) . '/includes/Templates/archive-person-fau-theme.php';
                 }
                 else {
@@ -94,23 +88,6 @@ class Templates
                 }
 
 
-            }
-        //}
-        }
-        if ($post->post_type == 'standort') {
-            //if (is_single()) {
-            // checks if the file exists in the theme first,
-            // otherwise serve the file from the plugin
-            if ($theme_file = locate_template(array('archive-standort.php'))) {
-                $template_path = $theme_file;
-            }
-            else {
-                if (Helper::isFAUTheme()) {
-                    $template_path = dirname($this->pluginFile) . '/includes/Templates/archive-standort-fau-theme.php';
-                }
-                else {
-                    $template_path = dirname($this->pluginFile) . '/includes/Templates/archive-standort.php';
-                }
             }
         //}
         }

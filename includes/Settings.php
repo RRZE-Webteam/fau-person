@@ -4,13 +4,6 @@ namespace FAU_Person;
 
 defined('ABSPATH') || exit;
 
-use function FAU_Person\Config\getConstants;
-use function FAU_Person\Config\getFields;
-use function FAU_Person\Config\getHelpTab;
-use function FAU_Person\Config\getHelpTabSidebar;
-use function FAU_Person\Config\getMenuSettings;
-use function FAU_Person\Config\getOptionName;
-use function FAU_Person\Config\getSections;
 
 /**
  * Settings-Klasse
@@ -25,7 +18,6 @@ class Settings {
     protected $settingsMenu;
     protected $settingsSections;
     protected $settingsFields;
-    public $search_univis_id_transient;
     public $constants;
     protected $allTabs = [];
     protected $defaultTab = '';
@@ -50,24 +42,23 @@ class Settings {
         $this->setFields();
         $this->setTabs();
 
-        $this->optionName = getOptionName();
+        $this->optionName = Config::getOptionName();
         $this->options = $this->getOptions();
-        $this->constants = getConstants();
-        $this->search_univis_id_transient = $this->constants['UnivIS_Search_Transient'];
+        $this->constants = Config::getConstants();
 
         add_action('admin_init', [$this, 'adminInit']);
         add_action('admin_menu', [$this, 'adminMenu']);
     }
 
     protected function setMenu() {
-        $this->settingsMenu = getmenuSettings();
+        $this->settingsMenu = Config::getMenuSettings();
     }
 
     /**
      * Einstellungsbereiche einstellen.
      */
     protected function setSections()  {
-        $this->settingsSections = getSections();
+        $this->settingsSections = Config::getSections();
     }
 
     /**
@@ -82,7 +73,7 @@ class Settings {
      * Einstellungsfelder einstellen.
      */
     protected function setFields()  {
-        $this->settingsFields = getFields();
+        $this->settingsFields = Config::getFields();
     }
 
     /**
@@ -260,12 +251,12 @@ class Settings {
      */
     public function adminHelpTab()  {
         $screen = get_current_screen();
-        $sidebarcontent = getHelpTabSidebar();
+        $sidebarcontent = Config::getHelpTabSidebar();
         if (!method_exists($screen, 'add_help_tab') || $screen->id != $this->optionsPage) {
             return;
         }
 
-        $helpTab = getHelpTab();
+        $helpTab = Config::getHelpTab();
 
         if (empty($helpTab)) {
             return;

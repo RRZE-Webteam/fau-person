@@ -5,9 +5,7 @@ namespace FAU_Person\Metaboxes;
 defined('ABSPATH') || exit;
 
 use FAU_Person\Metaboxes\Kontakt;
-use FAU_Person\Metaboxes\Standort;
-use FAU_Person\Metaboxes\Posts;
-use FAU_Person\UnivIS\Data as UnivIS_Data;
+use FAU_Person\UnivIS\Sanitizer;
 
 
 class Metaboxes
@@ -28,8 +26,6 @@ class Metaboxes
 
         $kontaktmetabox = new Kontakt($this->pluginFile,  $this->settings);
         $kontaktmetabox->onLoaded();
-        $standortmetabox = new Standort($this->pluginFile,  $this->settings);
-        $standortmetabox->onLoaded();
 
     }
 
@@ -47,12 +43,6 @@ class Metaboxes
     }
 
 
-    function validate_univis_id($str)
-    {
-        if (ctype_digit($str) && strlen($str) == 8)
-            return $str;
-    }
-
     function validate_plz($str)
     {
         if (ctype_digit($str) && strlen($str) == 5)
@@ -63,7 +53,7 @@ class Metaboxes
     {
         if ($str) {
             $location = get_post_meta(cmb2_Meta_Box::get_object_id(), 'fau_person_telephone_select', true);
-            $str = UnivIS_Data::correct_phone_number($str, $location);
+            $str = Sanitizer::correct_phone_number($str, $location);
             return $str;
         }
     }

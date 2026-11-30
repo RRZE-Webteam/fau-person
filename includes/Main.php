@@ -6,7 +6,6 @@ defined('ABSPATH') || exit;
 
 use FAU_Person\Settings;
 use FAU_Person\Taxonomy\Taxonomy;
-use FAU_Person\Plugins\Plugins;
 use FAU_Person\Templates\Templates;
 use FAU_Person\Shortcodes\Shortcodes;
 use FAU_Person\Shortcodes\Cache;
@@ -36,22 +35,17 @@ class Main {
         // Settings-Klasse wird instanziiert.
         add_action('admin_enqueue_scripts', [$this, 'enqueueAdminScripts']);
 
-        // Run Async Task
-        add_action('fau_person_data_async_task', ['\FAU_Person\UnivIS\Data', 'async_task']);
-        add_action('save_post_person', function ($postId) {
-            $univisId = get_post_meta($postId, 'fau_person_univis_id', true);
-            if (!empty($univisId) && !wp_next_scheduled('fau_person_data_async_task', [$univisId])) {
-                wp_schedule_single_event(time(), 'fau_person_data_async_task', [$univisId]);
-            }
-        });
+        // Einmalige Umstellung: Standorte entfernen, Personen ohne Einträge prüfen,
+        // UnivIS-Daten lokal übernehmen.
+        $upgrade = new Upgrade($this->pluginFile);
+        $upgrade->onLoaded();
 
-        // Flush Shortcodes Cache
-        add_action('fau_person_shortcodes_flush_cache', ['\FAU_Person\Shortcodes\Cache', 'flush']);
-        add_action('save_post_person', function () {
-            if (!wp_next_scheduled('fau_person_shortcodes_flush_cache')) {
-                wp_schedule_single_event(time(), 'fau_person_shortcodes_flush_cache');
-            }
-        });
+        // Cache der Kontaktausgaben gezielt zurücksetzen, wenn sich Kontakte ändern.
+        Cache::registerHooks();
+
+        // Keine Feeds und kein oEmbed für Kontakte
+        $publicAccess = new PublicAccess();
+        $publicAccess->onLoaded();
 
         $settings = new Settings($this->pluginFile);
         $settings->onLoaded();
@@ -65,20 +59,11 @@ class Main {
         $taxonomies = new Taxonomy($this->pluginFile, $settings);
         $taxonomies->onLoaded();
 
-        // Posttypes 
-        $plugins = new Plugins($this->pluginFile, $settings);
-        $plugins->onLoaded();
-
 
         // Templates 
         $templates = new Templates($this->pluginFile, $settings);
         $templates->onLoaded();
 
-
-
-        // Backend Setting pages
-        $backend = new BackendMenu($this->pluginFile, $settings);
-        $backend->onLoaded();
 
 
         // Add Metaboxes
@@ -141,8 +126,7 @@ class Main {
                 has_shortcode($post->post_content, 'kontakt') ||
                 has_shortcode($post->post_content, 'person') ||
                 has_shortcode($post->post_content, 'kontaktliste') ||
-                has_shortcode($post->post_content, 'persons') ||
-                has_shortcode($post->post_content, 'standort')
+                has_shortcode($post->post_content, 'persons')
             ) {
                 self::$enqueuePluginStyles = true;
                 return;

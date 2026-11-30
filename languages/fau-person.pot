@@ -1,1307 +1,1070 @@
-# Copyright (C) 2021 fau-person
-# This file is distributed under the same license as the fau-person package.
-#, fuzzy
+# Copyright (C) 2026 RRZE-Webteam
+# This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: fau-person\n"
+"Project-Id-Version: FAU Person 3.10.10-20\n"
+"Report-Msgid-Bugs-To: https://github.com/RRZE-Webteam/fau-person/issues\n"
+"Last-Translator: RRZE-Webteam <webmaster@fau.de>\n"
+"Language-Team: RRZE-Webteam\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language-Team: RRZE-Webteam <webmaster@fau.de>\n"
-"Report-Msgid-Bugs-To: https://github.com/RRZE-Webteam/fau-person/issues\n"
-"X-Poedit-Basepath: ..\n"
-"X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:"
-"1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;"
-"esc_html_x:1,2c\n"
-"X-Poedit-SearchPath-0: .\n"
-"X-Poedit-SearchPathExcluded-0: *.js\n"
-"X-Poedit-SourceCharset: UTF-8\n"
-"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
-"Language: \n"
+"POT-Creation-Date: 2026-11-27T16:09:39+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-04-08 13:47+0000\n"
-"X-Generator: Loco https://localise.biz/"
-
-#: includes/Shortcodes/Standort.php:196 includes/Shortcodes/Kontakt.php:470
-#: includes/Shortcodes/Kontakt.php:486
-msgid "-- Alle --"
-msgstr ""
-
-#: includes/UnivIS/Data.php:277
-msgid "<abbr title=\"Dienstag\">Di</abbr>"
-msgstr ""
-
-#: includes/UnivIS/Data.php:279
-msgid "<abbr title=\"Donnerstag\">Do</abbr>"
-msgstr ""
-
-#: includes/UnivIS/Data.php:280
-msgid "<abbr title=\"Freitag\">Fr</abbr>"
-msgstr ""
-
-#: includes/UnivIS/Data.php:278
-msgid "<abbr title=\"Mittwoch\">Mi</abbr>"
-msgstr ""
-
-#: includes/UnivIS/Data.php:276
-msgid "<abbr title=\"Montag\">Mo</abbr>"
-msgstr ""
-
-#: includes/UnivIS/Data.php:281
-msgid "<abbr title=\"Samstag\">Sa</abbr>"
-msgstr ""
-
-#: includes/UnivIS/Data.php:282
-msgid "<abbr title=\"Sonntag\">So</abbr>"
-msgstr ""
-
-#: includes/BackendMenu.php:68
-msgid ""
-"<div class=\"alert alert-warning\">Es konnten keine Daten zur Person "
-"gefunden werden. Bitte verändern Sie Ihre Suchwerte.</div>"
-msgstr ""
-
-#: includes/Templates/archive-standort.php:20
-#: includes/Templates/archive-person.php:26
-msgid "<span class=\"meta-nav\">&laquo;</span> Zurück"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:140
-msgid "Abschluss (Suffix)"
-msgstr ""
-
-#: config/config.php:279 includes/Metaboxes/Kontakt.php:171
-msgid "Abteilung"
-msgstr ""
-
-#: config/config.php:286 includes/Metaboxes/Kontakt.php:543
-msgid "Adresse"
-msgstr ""
-
-#: config/config.php:230
-msgid "Akademischer Titel"
-msgstr ""
-
-#: includes/Taxonomy/Kontakt.php:166
-#, php-format
-msgid "Alle %s anzeigen"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:425
-msgid "alle 2 Wochen"
-msgstr ""
-
-#: includes/Taxonomy/Kontakt.php:50
-msgid "Alle Kontakte"
-msgstr ""
-
-#: includes/Taxonomy/Standort.php:31
-msgid "Alle Standorte"
-msgstr ""
-
-#: includes/UnivIS/Data.php:268
-msgid "Alle zwei Wochen"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:201
-msgid "Allgemeine Rufnummer"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:429
-msgid "am"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:538
-msgid "Angezeigte Daten der verknüpften Kontakte"
-msgstr ""
-
-#: config/config.php:363
-msgid "Ansprechpartner"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:518
-msgid "Ansprechpartner / verknüpfte Kontakte"
-msgstr ""
-
-#: config/config.php:165
-msgid "Anzeigeoptionen"
-msgstr ""
-
-#: config/config.php:626 config/config.php:780 config/config.php:947
-msgid "Anzuzeigende Felder, obige Checkboxen überschreibend"
-msgstr ""
-
-#: config/config.php:401
-msgid "Anzuzeigender Text vor der Raumangabe"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:524
-msgid "Art der Verknüpfung"
-msgstr ""
-
-#: includes/Data.php:1655
-msgid "Aus UnivIS angezeigter Wert:"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:552
-msgid ""
-"Ausschließlich die verknüpften Kontakte werden in der Ausgabe angezeigt."
-msgstr ""
-
-#: config/config.php:216
-msgid "Automatisch generieren"
-msgstr ""
-
-#: includes/Taxonomy/Kontakt.php:189
-msgid "Bearbeiter"
-msgstr ""
-
-#: config/config.php:638 config/config.php:658 config/config.php:792
-#: config/config.php:812
-msgid ""
-"Bei der Ausgabe mehrerer Kontakten kann nach diesem Feld sortiert werden."
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:460
-msgid "Bemerkung"
-msgstr ""
-
-#: includes/Data.php:1077
-msgid "Beschreibung"
-msgstr ""
-
-#: config/config.php:349 includes/Taxonomy/Kontakt.php:185
-msgid "Bild"
-msgstr ""
-
-#: config/config.php:427
-msgid "Bildbeschriftung Kontaktseite"
-msgstr ""
-
-#: config/config.php:435
-msgid "Bildformat Kontaktseite"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:449
-msgid "bis"
-msgstr ""
-
-#: includes/Shortcodes/Kontakt.php:83
-msgid "Bitte geben Sie den Titel oder die ID des Kontakteintrags an."
-msgstr ""
-
-#: includes/Shortcodes/Standort.php:106
-msgid "Bitte geben Sie den Titel oder die ID des Standorteintrags an."
-msgstr ""
-
-#: includes/BackendMenu.php:126
-msgid ""
-"Bitte geben Sie den Vor- und/oder Nachnamen der Person ein, von der Sie die "
-"UnivIS-ID benötigen."
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:229
-msgid ""
-"Bitte geben Sie die Nummer in der internationalen Form +49 176 1111111 an."
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:218
-msgid ""
-"Bitte geben Sie uni-interne Nummern für Erlangen in der internationalen Form "
-"+49 9131 85-22222 und für Nürnberg in der internationalen Form +49 911 5302-"
-"555 an, uni-externe Nummern in der internationalen Form +49 9131 1111111."
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:207
-msgid ""
-"Bitte geben Sie uni-interne Nummern für Erlangen in der internationalen Form "
-"+49 9131 85-22222 und für Nürnberg in der internationalen Form +49 911 5302-"
-"555 an."
-msgstr ""
-
-#: includes/Helper.php:63
-msgid ""
-"Bitte korrigieren Sie das Format der Telefon- oder Faxnummer, die Anzeige "
-"ist nicht einheitlich!"
-msgstr ""
-
-#: config/config.php:681 config/config.php:834
-msgid "CSS Klassen, die der Shordcode erhalten soll."
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:503
-msgid "Daten aus UnivIS überschreiben die Kontaktdaten."
-msgstr ""
-
-#: includes/Taxonomy/Kontakt.php:188
-msgid "Datenquelle"
-msgstr ""
-
-#: includes/Taxonomy/Kontakt.php:190
-msgid "Datum"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:525
-msgid ""
-"Der hier eingegebene Text wird vor der Ausgabe des verknüpften Kontaktes "
-"angezeigt (z.B. Vorzimmer, Kontakt über)."
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:51
-msgid "Derzeit sind keine Daten aus UnivIS syncronisiert."
-msgstr ""
-
-#: includes/Data.php:618
-msgid "Details zu"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:297
-msgid ""
-"Die Adressdaten werden aus dem Standort bezogen; die folgenden optionalen "
-"Felder und Adressdaten aus UnivIS werden überschrieben."
-msgstr ""
-
-#: config/config.php:484
-msgid ""
-"Die automatisch generierte Übersichtsseite zeigt alle Kontakte an und ist "
-"stets aktuell."
-msgstr ""
-
-#: includes/Shortcodes/Kontakt.php:358
-#, php-format
-msgid "Die Kategorie %s konnte leider nicht gefunden werden."
-msgstr ""
-
-#: config/config.php:382
-msgid "Die Telefonnnummer wird in dem internationalen Format angezeigt."
-msgstr ""
-
-#: includes/UnivIS/Data.php:287 includes/Metaboxes/Kontakt.php:434
-msgid "Dienstag"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:78
-msgid ""
-"Diese Kurzbeschreibung wird bei der Anzeige von <code>"
-"show=\"description\"</code> in einer Sidebar (<code>format=\"sidebar\"</code>"
-") oder einer Liste (<code>format=\"kompakt\"</code>) verwendet."
-msgstr ""
-
-#: includes/UnivIS/Data.php:226
-msgid "Dieser Inhalt überschreibt den manuellen Eintrag in der Ausgabe."
-msgstr ""
-
-#: config/config.php:393
-msgid "Direkt nach dem Namen"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:104
-msgid "Doktor"
-msgstr ""
-
-#: includes/UnivIS/Data.php:289 includes/Metaboxes/Kontakt.php:436
-msgid "Donnerstag"
-msgstr ""
-
-#: includes/Schema.php:423 includes/BackendMenu.php:77
-#: includes/Metaboxes/Kontakt.php:239 includes/Metaboxes/Kontakt.php:546
-msgid "E-Mail"
-msgstr ""
-
-#: config/config.php:321
-msgid "E-Mail-Adresse"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:551
-msgid "Eigene Daten ausblenden"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:487
-msgid "Einrichtung"
-msgstr ""
-
-#: config/config.php:72
-msgid "Einstellungen"
-msgstr ""
-
-#: config/config.php:194
-msgid "Erweiterte Einstellungen"
-msgstr ""
-
-#: includes/Shortcodes/Kontakt.php:90
-#, php-format
-msgid ""
-"Es konnte kein Kontakteintrag mit dem angegebenen Titel %s gefunden werden. "
-"Versuchen Sie statt dessen die Angabe der ID des Kontakteintrags."
-msgstr ""
-
-#: includes/Shortcodes/Kontakt.php:185
-#, php-format
-msgid ""
-"Es konnte kein Kontakteintrag mit der angegebenen ID %s gefunden werden."
-msgstr ""
-
-#: includes/Shortcodes/Standort.php:113
-#, php-format
-msgid ""
-"Es konnte kein Standorteintrag mit dem angegebenen Titel %s gefunden werden. "
-"Versuchen Sie statt dessen die Angabe der ID des Standorteintrags."
-msgstr ""
-
-#: includes/Shortcodes/Kontakt.php:356
-#, php-format
-msgid "Es konnten keine Kontakte in der Kategorie %s gefunden werden."
-msgstr ""
-
-#: includes/BackendMenu.php:136 includes/BackendMenu.php:144
-msgid "Es können auch nur Teile des Namens eingegeben werden."
-msgstr ""
-
-#: includes/Templates/archive-person.php:20
-#: includes/Templates/archive-person-fau-theme.php:26
-msgid "Es tut uns leid."
-msgstr ""
-
-#: config/config.php:687 config/config.php:840
-msgid "Farbcode für den Hintergrund."
-msgstr ""
-
-#. Name of the plugin
-#: config/config.php:68 config/config.php:69 config/config.php:72
+"X-Generator: WP-CLI 2.11.0\n"
+"X-Domain: fau-person\n"
+
+#. Plugin Name of the plugin
+#: fau-person.php
+#: includes/Config.php:149
+#: includes/Config.php:150
+#: includes/Config.php:153
 msgid "FAU Person"
 msgstr ""
 
-#: config/config.php:716 config/config.php:869
-msgid "FAU: Dunkelblau"
-msgstr ""
-
-#: config/config.php:314 includes/Schema.php:396
-msgid "Faxnummer"
-msgstr ""
-
-#: includes/BackendMenu.php:129
-msgid "Folgende Daten wurden in UnivIS gefunden:"
-msgstr ""
-
-#: config/config.php:582 config/config.php:740 config/config.php:919
-msgid "Format"
-msgstr ""
-
-#: includes/UnivIS/Data.php:290 includes/Metaboxes/Kontakt.php:437
-msgid "Freitag"
-msgstr ""
-
-#: includes/Templates/archive-person.php:21
-#: includes/Templates/archive-person-fau-theme.php:27
-#: includes/Templates/single-person-fau-theme.php:30
-msgid ""
-"Für den angegebenen Kontakt können keine Informationen abgerufen werden."
-msgstr ""
-
-#: config/config.php:152
-msgid ""
-"Geben Sie auf dieser Seite alle gewünschten Daten zu einem Kontakt ein. Die "
-"Einbindung der Kontaktdaten erfolgt dann in den Beiträgen oder Seiten über "
-"einen Shortcode oder ein Widget."
-msgstr ""
-
-#: config/config.php:159
-msgid ""
-"Geben Sie hier den Vor- oder den Nachnamen der Person ein. Es kann auch "
-"beides oder nur Namensteile eingegeben werden. Bitte beachten Sie, dass "
-"Umlaute bei der Eingabe aufgelöst werden müssen."
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:172
-msgid "Geben Sie hier die Abteilung oder Arbeitsgruppe ein."
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:162
-msgid "Geben Sie hier die Organisation (Lehrstuhl oder Einrichtung) ein."
-msgstr ""
-
-#: config/config.php:450
-msgid "Groß (120 Pixel)"
-msgstr ""
-
-#: config/config.php:464
-msgid "Groß (300 Pixel)"
-msgstr ""
-
-#: config/config.php:457
-msgid ""
-"Größe der Personen-Karten bei Nutzung des Formats <code>"
-"format=\"card\"</code>."
-msgstr ""
-
-#: config/config.php:444
-msgid ""
-"Größe der Thumbnails bei der Anzeige von Kontaktlisten und Kontakt-"
-"Shortcodes, die nicht vom Format \"page\" oder \"card\" sind."
-msgstr ""
-
-#: config/config.php:456
-msgid "Größe Personen-Karten"
-msgstr ""
-
-#: config/config.php:443
-msgid "Größe Thumbnail"
-msgstr ""
-
-#: config/config.php:307
-msgid "Handynummer anzeigen"
-msgstr ""
-
-#: config/config.php:901
-msgid "HTML-Element zur Darstellung des Standortnamens"
-msgstr ""
-
-#. URI of the plugin
+#. Plugin URI of the plugin
+#: fau-person.php
 msgid "https://github.com/RRZE-Webteam/fau-person"
 msgstr ""
 
-#: config/config.php:561
-msgid "Id-Number des Kontakteintrags"
-msgstr ""
-
-#: config/config.php:887
-msgid "Id-Number des Standorteintrags"
-msgstr ""
-
-#: config/config.php:364
-msgid ""
-"Im Sidebar-Widget werden nur dann Ansprechpartner gezeigt, wenn dieser Wert "
-"aktiviert ist oder alternativ bei dem Personeneintrag eingestellt ist, daß "
-"der Kontakt ausschließlich über angegebene Ansprechpartner erfolgt."
-msgstr ""
-
-#: includes/Data.php:219 includes/Data.php:281
-msgid "Im Standort ist hierfür kein Wert hinterlegt."
-msgstr ""
-
-#: config/config.php:167
-msgid ""
-"In den Anzeigeoptionen kann die standardmäßige Ausgabe bei Nutzung des "
-"[kontakt] Shortcodes definiert werden. Diese kann durch Attribute wieder "
-"überschrieben werden."
-msgstr ""
-
-#: config/config.php:470
-msgid "In der Card-Ansicht auch das Personenbild als Link setzen."
-msgstr ""
-
-#: includes/Data.php:1579 includes/Data.php:1611 includes/Data.php:1661
-#: includes/Data.php:1702 includes/UnivIS/Data.php:230
-msgid "In UnivIS ist hierfür kein Wert hinterlegt."
-msgstr ""
-
-#: includes/UnivIS/Data.php:224
-msgid "Inhalt aus UnivIS:"
-msgstr ""
-
-#: config/config.php:381
-msgid "Internationales Nummernformat"
-msgstr ""
-
-#: includes/UnivIS/Data.php:267
-msgid "Jede Woche"
-msgstr ""
-
-#: config/config.php:615
-msgid "Karte"
-msgstr ""
-
-#: config/config.php:575 config/config.php:733
-msgid "Kategorie"
-msgstr ""
-
-#: config/config.php:692 config/config.php:845
-msgid "Kein"
-msgstr ""
-
-#: includes/Data.php:159
-msgid "Kein Kontakt ausgewählt."
-msgstr ""
-
-#: includes/Data.php:182
-msgid "Kein Standort ausgewählt."
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:422
-msgid "Keine"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:103
-msgid "Keine Angabe"
-msgstr ""
-
-#: includes/BackendMenu.php:72
-msgid "keine Daten in UnivIS eingepflegt"
-msgstr ""
-
-#: includes/Taxonomy/Kontakt.php:57
-msgid "Keine Kontakte gefunden"
-msgstr ""
-
-#: includes/Taxonomy/Kontakt.php:58
-msgid "Keine Kontakte in Papierkorb gefunden"
-msgstr ""
-
-#: includes/Taxonomy/Standort.php:38
-msgid "Keine Standorte gefunden"
-msgstr ""
-
-#: includes/Taxonomy/Standort.php:39
-msgid "Keine Standorte in Papierkorb gefunden"
-msgstr ""
-
-#: config/config.php:217
-msgid "Keine Übersichtsseite anzeigen"
-msgstr ""
-
-#: config/config.php:462
-msgid "Klein (200 Pixel)"
-msgstr ""
-
-#: config/config.php:448
-msgid "Klein (80 Pixel)"
-msgstr ""
-
-#: config/config.php:611 config/config.php:773
-msgid "Kompakt"
-msgstr ""
-
-#: config/config.php:753 config/config.php:932
-msgid "Komplett"
-msgstr ""
-
-#: includes/Widgets/KontaktWidget.php:41 includes/Taxonomy/Kontakt.php:64
-msgid "Kontakt"
-msgstr ""
-
-#: includes/Taxonomy/Kontakt.php:55
-msgid "Kontakt aktualisieren"
-msgstr ""
-
-#: includes/Taxonomy/Kontakt.php:51
-msgid "Kontakt ansehen"
-msgstr ""
-
-#: includes/Taxonomy/Kontakt.php:54
-msgid "Kontakt bearbeiten"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:63
-msgid "Kontakt Beschreibung in Kurzform"
-msgstr ""
-
-#: config/config.php:151
-msgid "Kontakt eingeben"
-msgstr ""
-
-#: includes/Taxonomy/Kontakt.php:52
-msgid "Kontakt hinzufügen"
-msgstr ""
-
-#: fau-person.php:172
-msgid "Kontakt-Bearbeiter"
-msgstr ""
-
-#: includes/Widgets/KontaktWidget.php:16
-msgid "Kontakt-Visitenkarte"
-msgstr ""
-
-#: includes/Widgets/KontaktWidget.php:17
-msgid "Kontakt-Visitenkarte anzeigen"
-msgstr ""
-
-#: config/config.php:483
-msgid "Kontakt-Übersichtsseite"
-msgstr ""
-
-#: includes/Taxonomy/Kontakt.php:48
-msgid "Kontakte"
-msgstr ""
-
-#: includes/Taxonomy/Kontakt.php:56
-msgid "Kontakte suchen"
-msgstr ""
-
-#: includes/Taxonomy/Kontakt.php:65 includes/Metaboxes/Kontakt.php:92
-#: includes/Metaboxes/Pages.php:37 includes/Metaboxes/Posts.php:37
-#: includes/Metaboxes/POsts.php:38
-msgid "Kontaktinformationen"
-msgstr ""
-
-#: includes/Templates/archive-person.php:4
-#: includes/Templates/archive-person-fau-theme.php:10
-msgid "Kontaktliste"
-msgstr ""
-
-#: config/config.php:420
-msgid "Kontaktseite"
-msgstr ""
-
-#: includes/Metaboxes/Pages.php:45 includes/Metaboxes/Posts.php:45
-msgid "Kopieren"
-msgstr ""
-
-#: config/config.php:342 includes/Metaboxes/Kontakt.php:69
-msgid "Kurzbeschreibung"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:77
-msgid "Kurzbeschreibung (Sidebar und Kompakt)"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:70
-msgid ""
-"Kurzform und Zusammenfassung der Kontaktbeschreibung bei Nutzung des "
-"Attributs <code>show=\"description\"</code>."
-msgstr ""
-
-#: config/config.php:591 config/config.php:749 config/config.php:928
-msgid "Kurzliste"
-msgstr ""
-
-#: includes/Metaboxes/Standort.php:64 includes/Metaboxes/Kontakt.php:332
-msgid "Land"
-msgstr ""
-
-#: config/config.php:415
-msgid "Link auf Kontaktname"
-msgstr ""
-
-#: config/config.php:409
-msgid "Linktext für Kontaktseite"
-msgstr ""
-
-#: config/config.php:419
-msgid "Linkziel im Kontakteintrag"
-msgstr ""
-
-#: config/config.php:603 config/config.php:761 config/config.php:940
-msgid "Liste"
-msgstr ""
-
-#: config/config.php:765
-msgid "Listeneintrag"
-msgstr ""
-
-#: includes/Taxonomy/Kontakt.php:225
-msgid "Lokal"
-msgstr ""
-
-#: config/config.php:696 config/config.php:849
-msgid "Med: Blau"
-msgstr ""
-
-#: config/config.php:407 config/config.php:408
-msgid "Mehr"
-msgstr ""
-
-#: config/config.php:476
-msgid "Metabox Kontakte"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:475
-msgid "Metadaten zum Kontakt"
-msgstr ""
-
-#: config/config.php:160
-msgid ""
-"Mit <i>Person suchen</i> erhalten Sie eine Auflistung aller möglichen "
-"Personen. Suchen Sie die richtige Person aus der Liste heraus, markieren Sie "
-"die UnivIS-ID, kopieren Sie diese mit Strg+C und fügen Sie dann beim "
-"entsprechenden Kontakt im Feld <i>UnivIS-ID</i> ein."
-msgstr ""
-
-#: config/config.php:449
-msgid "Mittel (100 Pixel)"
-msgstr ""
-
-#: config/config.php:463
-msgid "Mittel (250 Pixel)"
-msgstr ""
-
-#: includes/UnivIS/Data.php:288 includes/Metaboxes/Kontakt.php:435
-msgid "Mittwoch"
-msgstr ""
-
-#: includes/Schema.php:369
-msgid "Mobil"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:228
-msgid "Mobiltelefon"
-msgstr ""
-
-#: includes/UnivIS/Data.php:286 includes/Metaboxes/Kontakt.php:433
-msgid "Montag"
-msgstr ""
-
-#: config/config.php:392
-msgid "Nach den Kontaktdaten"
-msgstr ""
-
-#: config/config.php:237 config/config.php:647 config/config.php:801
-#: includes/BackendMenu.php:100 includes/BackendMenu.php:128
-#: includes/Metaboxes/Kontakt.php:128
-msgid "Nachname"
-msgstr ""
-
-#: config/config.php:587 config/config.php:745 config/config.php:924
-#: includes/BackendMenu.php:77
-msgid "Name"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:269
-msgid "Name und \"Mehr\"-Link verlinken auf Seite ..."
-msgstr ""
-
-#: config/config.php:708 config/config.php:861
-msgid "Nat: Meeresgrün"
-msgstr ""
-
-#: includes/Templates/archive-person-fau-theme.php:33
-#: includes/Templates/archive-standort-fau-theme.php:30
-msgid "Navigation"
-msgstr ""
-
-#: includes/Taxonomy/Kontakt.php:53
-msgid "Neuer Kontakt"
-msgstr ""
-
-#: includes/BackendMenu.php:193 includes/Taxonomy/Standort.php:34
-msgid "Neuer Standort"
-msgstr ""
-
-#: config/config.php:422
-msgid "Nicht verlinken, URL im Kontakteintrag ignorieren"
-msgstr ""
-
-#: includes/Data.php:184
-msgid "Noch kein Standort eingepflegt."
-msgstr ""
-
-#: includes/Data.php:163
-msgid "Noch keine Kontakte eingepflegt."
-msgstr ""
-
-#: config/config.php:562
-msgid ""
-"Nummer der Eintrags der Kontaktliste im Backend. Nicht identisch mit einer "
-"optionalen UnivIS-Nummer."
-msgstr ""
-
-#: config/config.php:888
-msgid "Nummer der Eintrags im Backend."
-msgstr ""
-
-#: includes/Metaboxes/Standort.php:50
-msgid "Nur 5-stellige Zahlen erlaubt."
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:270
-msgid ""
-"Optionale URL-Angabe zu einer selbst gepflegten Seite für Details zum "
-"Kontakt. Wenn diese Angabe leer gelassen wird, wird zu der automatisch "
-"erstellten Kontaktseite verlinkt."
-msgstr ""
-
-#: config/config.php:272 includes/BackendMenu.php:77
-#: includes/Metaboxes/Kontakt.php:161
-msgid "Organisation"
-msgstr ""
-
-#: includes/Metaboxes/Standort.php:57 includes/Metaboxes/Kontakt.php:323
-msgid "Ort"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:484
-msgid "Person (allgemein)"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:485
-msgid "Person (männlich)"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:486
-msgid "Person (weiblich)"
-msgstr ""
-
-#: includes/BackendMenu.php:57
-msgid "Person suchen"
-msgstr ""
-
-#: config/config.php:469
-msgid "Personenbild verlinken"
-msgstr ""
-
-#: config/config.php:700 config/config.php:853
-msgid "Phil: Ocker"
-msgstr ""
-
-#: config/config.php:178
-msgid "Plugin Dokumentation"
-msgstr ""
-
-#: fau-person.php:99
-#, php-format
-msgid "Plugins: %1$s: %2$s"
-msgstr ""
-
-#: config/config.php:265
-msgid "Position"
-msgstr ""
-
-#: config/config.php:388
-msgid "Position Social Media Icons"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:151
-msgid "Position/Funktion"
-msgstr ""
-
-#: includes/Taxonomy/Standort.php:27
-msgctxt "Post Type General Name"
-msgid "Standorte"
-msgstr ""
-
-#: includes/Taxonomy/Kontakt.php:47
-msgctxt "Post Type Singular Name"
-msgid "Kontakt"
-msgstr ""
-
-#: includes/Taxonomy/Standort.php:28
-msgctxt "Post Type Singular Name"
-msgid "Standort"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:283
-msgid "Postalische Adressdaten"
-msgstr ""
-
-#: includes/Metaboxes/Standort.php:48 includes/Metaboxes/Kontakt.php:312
-msgid "Postleitzahl"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:109
-msgid "Privatdozent"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:110
-msgid "Privatdozent Doktor"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:105
-msgid "Professor"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:107
-msgid "Professor (Emeritus)"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:106
-msgid "Professor Doktor"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:108
-msgid "Professor Doktor (Emeritus)"
-msgstr ""
-
-#: includes/Data.php:258
-msgid "Profil aufrufen"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:488
-msgid "Pseudonym"
-msgstr ""
-
-#: config/config.php:293 config/config.php:399 config/config.php:400
-#: includes/Schema.php:112 includes/UnivIS/Data.php:312
-#: includes/Metaboxes/Kontakt.php:184 includes/Metaboxes/Kontakt.php:455
-msgid "Raum"
+#. Description of the plugin
+#: fau-person.php
+msgid "Contact Card Plugin for FAU Websites"
 msgstr ""
 
 #. Author of the plugin
+#: fau-person.php
 msgid "RRZE-Webteam"
 msgstr ""
 
-#: config/config.php:712 config/config.php:865
-msgid "RW: Bordeaurot"
+#. translators: 1: current PHP version, 2: required PHP version
+#: fau-person.php:80
+msgid "The server is running PHP version %1$s. The Plugin requires at least PHP version %2$s."
 msgstr ""
 
-#: includes/UnivIS/Data.php:291 includes/Metaboxes/Kontakt.php:438
-msgid "Samstag"
+#. translators: 1: current WordPress version, 2: required WordPress version
+#: fau-person.php:83
+msgid "The server is running WordPress version %1$s. The Plugin requires at least WordPress version %2$s."
 msgstr ""
 
-#: config/config.php:461
-msgid "Sehr klein (150 Pixel)"
+#: fau-person.php:130
+msgid "Plugins: %1$s: %2$s"
 msgstr ""
 
-#: config/config.php:599
-msgid "Seite"
+#: fau-person.php:203
+msgid "Contact editor"
 msgstr ""
 
-#: includes/Schema.php:491
-msgid "Seite von"
+#: includes/Config.php:153
+msgid "Settings"
 msgstr ""
 
-#: config/config.php:436
-msgid ""
-"Setzt auf der Kontaktseite oder bei Nutzung des Shortcodes mit dem Attribut "
-"<code>format=\"page\"</code> das zu verwendete Bildformat."
+#: includes/Config.php:224
+msgid "Overview"
 msgstr ""
 
-#: config/config.php:375
-msgid ""
-"Setzt die Telefonnummer als Link, so dass mobile Endgeräte und darauf "
-"vorbereitet Software bei einem Klick die Telefonwahlfunktion aufrufen."
+#: includes/Config.php:225
+msgid "Assignment of persons and contacts to various categories"
 msgstr ""
 
-#: config/config.php:595 config/config.php:757 config/config.php:936
-msgid "Sidebar"
+#: includes/Config.php:230
+msgid "Add new contact"
 msgstr ""
 
-#: config/config.php:189
-msgid "Sidebar Kontakte"
+#: includes/Config.php:231
+msgid "Please enter all required data for a contact on this page. To embed the contact information in posts or pages, use a shortcode or a widget."
 msgstr ""
 
-#: config/config.php:569 config/config.php:895
-msgid "Slug (URI) des Kontakteintrags"
+#: includes/Config.php:236
+msgid "Output options"
 msgstr ""
 
-#: includes/Metaboxes/Kontakt.php:376
-msgid "Social Media"
+#: includes/Config.php:238
+msgid "In the display settings you can set the default view of a [kontakt] shortcode. By using attributes these settings can be overwritten."
 msgstr ""
 
-#: config/config.php:356
-msgid "Social Media Links"
+#: includes/Config.php:248
+msgid "Additional information"
 msgstr ""
 
-#: includes/UnivIS/Data.php:292 includes/Metaboxes/Kontakt.php:439
-msgid "Sonntag"
+#: includes/Config.php:248
+msgid "Plugin documentation"
 msgstr ""
 
-#: includes/Metaboxes/Kontakt.php:259
-msgid "Sortierfeld"
+#: includes/Config.php:259
+msgid "Sidebar Contacts"
 msgstr ""
 
-#: includes/Metaboxes/Kontakt.php:413
-msgid "Sprechzeit löschen"
+#: includes/Config.php:264
+msgid "Advanced settings"
 msgstr ""
 
-#: includes/Metaboxes/Kontakt.php:411
-msgid "Sprechzeit {#}"
+#: includes/Config.php:286
+msgid "Generate automatically"
 msgstr ""
 
-#: config/config.php:335 includes/Schema.php:587
-#: includes/Metaboxes/Kontakt.php:387 includes/Metaboxes/Kontakt.php:547
-msgid "Sprechzeiten"
+#: includes/Config.php:287
+msgid "Do not display the overview page"
 msgstr ""
 
-#: includes/Metaboxes/Kontakt.php:400
-msgid "Sprechzeiten: Allgemeines oder Anmerkungen"
+#: includes/Config.php:300
+msgid "Academic Title"
 msgstr ""
 
-#: includes/Metaboxes/Kontakt.php:394
-msgid "Sprechzeiten: Überschrift"
+#: includes/Config.php:307
+#: includes/Config.php:731
+#: includes/Config.php:885
+#: includes/Metaboxes/Kontakt.php:120
+msgid "Family name"
 msgstr ""
 
-#: includes/Taxonomy/Standort.php:29
-msgid "Standort"
+#: includes/Config.php:314
+#: includes/Metaboxes/Kontakt.php:109
+msgid "Given name"
 msgstr ""
 
-#: includes/Taxonomy/Standort.php:48
-msgid "standort"
+#: includes/Config.php:321
+msgid "Full name"
 msgstr ""
 
-#: includes/Taxonomy/Standort.php:36
-msgid "Standort aktualisieren"
+#: includes/Config.php:328
+msgid "Suffix"
 msgstr ""
 
-#: includes/Taxonomy/Standort.php:32
-msgid "Standort ansehen"
+#: includes/Config.php:335
+msgid "Job title"
 msgstr ""
 
-#: includes/Taxonomy/Standort.php:35
-msgid "Standort bearbeiten"
+#: includes/Config.php:342
+#: includes/Metaboxes/Kontakt.php:153
+msgid "Organization"
 msgstr ""
 
-#: includes/BackendMenu.php:193 includes/Taxonomy/Standort.php:33
-msgid "Standort hinzufügen"
+#: includes/Config.php:349
+#: includes/Metaboxes/Kontakt.php:163
+msgid "Working group"
 msgstr ""
 
-#: includes/Metaboxes/Kontakt.php:194
-msgid "Standort Telefon- und Faxanschluss"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:296
-msgid "Standort-Daten für Adressanzeige nutzen"
-msgstr ""
-
-#: includes/Templates/archive-standort-fau-theme.php:10
-msgid "Standorte"
-msgstr ""
-
-#: includes/Taxonomy/Standort.php:37
-msgid "Standorte suchen"
-msgstr ""
-
-#: includes/Taxonomy/Standort.php:49 includes/Metaboxes/Standort.php:34
-msgid "Standortinformationen"
-msgstr ""
-
-#: includes/Metaboxes/Standort.php:41 includes/Metaboxes/Kontakt.php:302
-msgid "Straße und Hausnummer"
-msgstr ""
-
-#: includes/BackendMenu.php:29 includes/BackendMenu.php:30
-#: includes/BackendMenu.php:51
-msgid "Suche nach UnivIS-ID"
-msgstr ""
-
-#: config/config.php:258
-msgid "Suffix (nachgestellter Titel)"
-msgstr ""
-
-#: config/config.php:619
-msgid "Tabelle"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:217 includes/Metaboxes/Kontakt.php:545
-msgid "Telefax"
-msgstr ""
-
-#: includes/Schema.php:342 includes/Metaboxes/Kontakt.php:206
-#: includes/Metaboxes/Kontakt.php:544
-msgid "Telefon"
-msgstr ""
-
-#: config/config.php:300
-msgid "Telefonnummer"
-msgstr ""
-
-#: config/config.php:374
-msgid "Telefonnummer als Link"
-msgstr ""
-
-#: config/config.php:913
-msgid "Telefonnummer anzeigen"
-msgstr ""
-
-#: config/config.php:704 config/config.php:857
-msgid "TF: Silbern"
-msgstr ""
-
-#: fau-person.php:50
-#, php-format
-msgid ""
-"The server is running PHP version %1$s. The Plugin requires at least PHP "
-"version %2$s."
-msgstr ""
-
-#: fau-person.php:53
-#, php-format
-msgid ""
-"The server is running WordPress version %1$s. The Plugin requires at least "
-"WordPress version %2$s."
-msgstr ""
-
-#: config/config.php:643 config/config.php:797
-#: includes/Widgets/KontaktWidget.php:36 includes/Taxonomy/Kontakt.php:184
-msgid "Titel"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:99
-msgid "Titel (Präfix)"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:481
-msgid "Typ des Eintrags"
-msgstr ""
-
-#: includes/UnivIS/Data.php:266
-msgid "Täglich"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:423
-msgid "täglich"
-msgstr ""
-
-#: config/config.php:607 config/config.php:769
-msgid "Unformatiert"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:199
-msgid "Uni-intern, Standort Erlangen"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:200
-msgid "Uni-intern, Standort Nürnberg"
-msgstr ""
-
-#: includes/Taxonomy/Kontakt.php:223
-msgid "UnivIS"
-msgstr ""
-
-#: includes/BackendMenu.php:77
-msgid "UnivIS Id"
-msgstr ""
-
-#: config/config.php:157
-msgid "UnivIS Id suchen"
-msgstr ""
-
+#: includes/Config.php:356
 #: includes/Metaboxes/Kontakt.php:502
-msgid "UnivIS-Daten verwenden"
+msgid "Address"
 msgstr ""
 
-#: includes/Metaboxes/Kontakt.php:494
-msgid "UnivIS-Id"
+#: includes/Config.php:363
+#: includes/Config.php:483
+#: includes/Config.php:484
+#: includes/Data.php:1326
+#: includes/Metaboxes/Kontakt.php:176
+#: includes/Metaboxes/Kontakt.php:430
+#: includes/Schema.php:111
+msgid "Room"
 msgstr ""
 
-#: config/config.php:421
-msgid "URL aus Profil"
+#: includes/Config.php:370
+msgid "Phone number"
 msgstr ""
 
-#: includes/Metaboxes/Pages.php:44 includes/Metaboxes/Posts.php:44
-#: includes/Metaboxes/POsts.php:45
-msgid "Verfügbare Kontakte anzeigen"
+#: includes/Config.php:377
+msgid "Display mobile number"
 msgstr ""
 
-#: includes/Metaboxes/Kontakt.php:530
-msgid "Verknüpfte Kontakte auswählen"
+#: includes/Config.php:384
+#: includes/Schema.php:395
+msgid "Fax number"
 msgstr ""
 
-#. Description of the plugin
-msgid "Visitenkarten-Plugin für FAU Webauftritte"
+#: includes/Config.php:391
+msgid "Email address"
 msgstr ""
 
-#: config/config.php:251
-msgid "Vollständiger Name"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:443
-msgid "von"
-msgstr ""
-
-#: config/config.php:663 config/config.php:817
-msgid "Von A bis Z"
-msgstr ""
-
-#: includes/Data.php:279
-msgid "Von Standort angezeigter Wert:"
-msgstr ""
-
-#: config/config.php:667 config/config.php:821
-msgid "Von Z bis A"
-msgstr ""
-
-#: config/config.php:244 includes/BackendMenu.php:95
-#: includes/BackendMenu.php:127 includes/Metaboxes/Kontakt.php:117
-msgid "Vorname"
-msgstr ""
-
-#: config/config.php:651 config/config.php:805
-msgid "Vorname und Nachname"
-msgstr ""
-
-#: includes/Schema.php:440 includes/Metaboxes/Kontakt.php:249
-msgid "Webseite"
-msgstr ""
-
-#: config/config.php:328
+#: includes/Config.php:398
 msgid "Website"
 msgstr ""
 
-#: includes/Templates/archive-person-fau-theme.php:36
-#: includes/Templates/archive-standort-fau-theme.php:33
-msgid "Weiter"
+#: includes/Config.php:405
+#: includes/Metaboxes/Kontakt.php:362
+#: includes/Metaboxes/Kontakt.php:506
+#: includes/Schema.php:586
+msgid "Office hours"
 msgstr ""
 
-#: includes/Templates/archive-standort.php:21
-#: includes/Templates/archive-person.php:27
-msgid "Weiter <span class=\"meta-nav\">&raquo;</span>"
+#: includes/Config.php:412
+#: includes/Metaboxes/Kontakt.php:61
+msgid "Short description"
 msgstr ""
 
-#: config/config.php:178
-msgid "Weitere Informationen"
+#: includes/Config.php:419
+#: includes/Taxonomy/Kontakt.php:185
+msgid "Thumbnail"
 msgstr ""
 
+#: includes/Config.php:426
+msgid "Social Media links"
+msgstr ""
+
+#: includes/Config.php:433
+msgid "Contact person"
+msgstr ""
+
+#: includes/Config.php:434
+msgid "By using a sidebar display of a contact, connection contacts are only shown if this field is marked true or if the contact is only reachable by connection contacts."
+msgstr ""
+
+#: includes/Config.php:444
+msgid "Enable widget (only usable with older themes using the Classic Editor)"
+msgstr ""
+
+#: includes/Config.php:445
+msgid "Provides the classic widget “Contact card” and runs shortcodes in text widgets."
+msgstr ""
+
+#: includes/Config.php:451
+msgid "No cache for logged-in users"
+msgstr ""
+
+#: includes/Config.php:452
+msgid "Logged-in users always get freshly generated contact output instead of the cached version. The cache is updated in the process."
+msgstr ""
+
+#: includes/Config.php:458
+msgid "Format phone number as link"
+msgstr ""
+
+#: includes/Config.php:459
+msgid "Displays the phone numbers as link, so that mobile devices are able to call the number on click."
+msgstr ""
+
+#: includes/Config.php:465
+msgid "International number format"
+msgstr ""
+
+#: includes/Config.php:466
+msgid "This will display the phone numbers in international format."
+msgstr ""
+
+#: includes/Config.php:472
+msgid "Position social media icons"
+msgstr ""
+
+#: includes/Config.php:476
+msgid "After contact data"
+msgstr ""
+
+#: includes/Config.php:477
+msgid "After the name"
+msgstr ""
+
+#: includes/Config.php:485
+msgid "Suffix text prior to room number"
+msgstr ""
+
+#: includes/Config.php:491
+#: includes/Config.php:492
+msgid "More"
+msgstr ""
+
+#: includes/Config.php:493
+msgid "Text for the link to the contact page."
+msgstr ""
+
+#: includes/Config.php:499
+msgid "Sets link on contact name"
+msgstr ""
+
+#: includes/Config.php:503
+msgid "Target URL from contact entry"
+msgstr ""
+
+#: includes/Config.php:504
+msgid "Contact page"
+msgstr ""
+
+#: includes/Config.php:505
+msgid "URL from profile data"
+msgstr ""
+
+#: includes/Config.php:506
+msgid "Do not link, ignore URL in contact entry"
+msgstr ""
+
+#: includes/Config.php:511
+msgid "Image description for the contact page"
+msgstr ""
+
+#: includes/Config.php:512
+msgid "Displays an image description on contact pages and on shortcodes with the attribute <code>format=\"page\"</code>."
+msgstr ""
+
+#: includes/Config.php:519
+msgid "Format contact image on page view"
+msgstr ""
+
+#: includes/Config.php:520
+msgid "Sets image size format for contact pages or at shortcodes using the attribute <code>format=\"page\"</code>."
+msgstr ""
+
+#: includes/Config.php:527
+msgid "Size Thumbnail"
+msgstr ""
+
+#: includes/Config.php:528
+msgid "Size of thumbnails at displaying contacts with default shortcodes. (not at format \"page\" or \"card\")."
+msgstr ""
+
+#: includes/Config.php:532
+msgid "Small (80 pixel)"
+msgstr ""
+
+#: includes/Config.php:533
+msgid "Medium (100 pixel)"
+msgstr ""
+
+#: includes/Config.php:534
+msgid "Big (120 pixel)"
+msgstr ""
+
+#: includes/Config.php:540
+msgid "Size contact cards"
+msgstr ""
+
+#: includes/Config.php:541
+msgid "Size of the contact cards by using the shortcode  <code>[kontakt id=\"\" format=\"card\"]</code>."
+msgstr ""
+
+#: includes/Config.php:545
+msgid "X-Small (150 pixel)"
+msgstr ""
+
+#: includes/Config.php:546
+msgid "Small (200 pixel)"
+msgstr ""
+
+#: includes/Config.php:547
+msgid "Medium (250 pixel)"
+msgstr ""
+
+#: includes/Config.php:548
+msgid "Large (300 pixel)"
+msgstr ""
+
+#: includes/Config.php:553
+msgid "Link contact thumbnail"
+msgstr ""
+
+#: includes/Config.php:554
+msgid "In the Card view, set the person's photo as a link as well."
+msgstr ""
+
+#: includes/Config.php:560
+msgid "Metabox Contacts"
+msgstr ""
+
+#: includes/Config.php:561
+msgid "Displays a metabox in the page and posts editor for fast search and copy of contacts."
+msgstr ""
+
+#: includes/Config.php:567
+msgid "Contact overview"
+msgstr ""
+
+#: includes/Config.php:568
+msgid "The automatically generated overview page displays all contacts and is always up to date."
+msgstr ""
+
+#: includes/Config.php:638
+msgid "RRZE Contact"
+msgstr ""
+
+#: includes/Config.php:645
+msgid "ID number of contact"
+msgstr ""
+
+#: includes/Config.php:646
+msgid "Number of the contact id in the backend. Notice: This is not identical to the UnivIS-Id!"
+msgstr ""
+
+#: includes/Config.php:653
+msgid "Slug (URI) of the contact entry."
+msgstr ""
+
+#: includes/Config.php:659
+#: includes/Config.php:817
+msgid "Category"
+msgstr ""
+
+#: includes/Config.php:666
+#: includes/Config.php:824
+msgid "Format"
+msgstr ""
+
+#: includes/Config.php:671
+#: includes/Config.php:829
+msgid "Name"
+msgstr ""
+
+#: includes/Config.php:675
+#: includes/Config.php:833
+msgid "Short list"
+msgstr ""
+
+#: includes/Config.php:679
+#: includes/Config.php:841
+msgid "Sidebar"
+msgstr ""
+
+#: includes/Config.php:683
+msgid "Page"
+msgstr ""
+
+#: includes/Config.php:687
+#: includes/Config.php:845
+msgid "List"
+msgstr ""
+
+#: includes/Config.php:691
+#: includes/Config.php:853
+msgid "Unformatted"
+msgstr ""
+
+#: includes/Config.php:695
+#: includes/Config.php:857
+msgid "Compact"
+msgstr ""
+
+#: includes/Config.php:699
+msgid "Map"
+msgstr ""
+
+#: includes/Config.php:703
+msgid "Table"
+msgstr ""
+
+#: includes/Config.php:710
+#: includes/Config.php:864
+msgid "Fields to display, ignoring default settings."
+msgstr ""
+
+#: includes/Config.php:716
+#: includes/Config.php:870
+msgid "Fields to hide, ignoring default display settings."
+msgstr ""
+
+#: includes/Config.php:722
+#: includes/Config.php:742
+#: includes/Config.php:876
+#: includes/Config.php:896
+msgid "For displaying a contact list, this field can be used for sorting."
+msgstr ""
+
+#: includes/Config.php:727
+#: includes/Config.php:881
+#: includes/Taxonomy/Kontakt.php:184
+#: includes/Widgets/KontaktWidget.php:39
+msgid "Title"
+msgstr ""
+
+#: includes/Config.php:735
+#: includes/Config.php:889
+msgid "First Name and Family Name"
+msgstr ""
+
+#: includes/Config.php:747
+#: includes/Config.php:901
+msgid "From A to Z"
+msgstr ""
+
+#: includes/Config.php:751
+#: includes/Config.php:905
+msgid "From Z to A"
+msgstr ""
+
+#: includes/Config.php:759
+#: includes/Config.php:912
+msgid "Headings Level (number from 1 to 4) for the first headline."
+msgstr ""
+
+#: includes/Config.php:765
+#: includes/Config.php:918
+msgid "CSS Classes, displayed by the shortcode"
+msgstr ""
+
+#: includes/Config.php:771
+#: includes/Config.php:924
+msgid "Color code for the background."
+msgstr ""
+
+#: includes/Config.php:776
+#: includes/Config.php:929
+msgid "Small"
+msgstr ""
+
+#: includes/Config.php:780
+#: includes/Config.php:933
+msgid "Med: Blue"
+msgstr ""
+
+#: includes/Config.php:784
+#: includes/Config.php:937
+msgid "Phil: Orange"
+msgstr ""
+
+#: includes/Config.php:788
+#: includes/Config.php:941
+msgid "TF: Silver"
+msgstr ""
+
+#: includes/Config.php:792
+#: includes/Config.php:945
+msgid "Nat: Green"
+msgstr ""
+
+#: includes/Config.php:796
+#: includes/Config.php:949
+msgid "RW: Dark red"
+msgstr ""
+
+#: includes/Config.php:800
+#: includes/Config.php:953
+msgid "FAU: Dark blue"
+msgstr ""
+
+#: includes/Config.php:837
+msgid "Complete"
+msgstr ""
+
+#: includes/Config.php:849
+msgid "List entry"
+msgstr ""
+
+#: includes/Data.php:141
+msgid "Select the type of contact"
+msgstr ""
+
+#: includes/Data.php:145
+msgid "No contacts have been added yet."
+msgstr ""
+
+#: includes/Data.php:210
+msgid "Load profile"
+msgstr ""
+
+#: includes/Data.php:536
+msgid "Details for"
+msgstr ""
+
+#: includes/Data.php:995
+msgid "Description"
+msgstr ""
+
+#: includes/Data.php:1279
+msgid "Daily"
+msgstr ""
+
+#: includes/Data.php:1280
+msgid "Each week"
+msgstr ""
+
+#: includes/Data.php:1281
+msgid "Every second week"
+msgstr ""
+
+#: includes/Data.php:1290
+msgid "<abbr title=\"Monday\">Mo</abbr>"
+msgstr ""
+
+#: includes/Data.php:1291
+msgid "<abbr title=\"Tuesday\">Tu</abbr>"
+msgstr ""
+
+#: includes/Data.php:1292
+msgid "<abbr title=\"Wednesday\">We</abbr>"
+msgstr ""
+
+#: includes/Data.php:1293
+msgid "<abbr title=\"Thursday\">Th</abbr>"
+msgstr ""
+
+#: includes/Data.php:1294
+msgid "<abbr title=\"Friday\">Fr</abbr>"
+msgstr ""
+
+#: includes/Data.php:1295
+msgid "<abbr title=\"Saturday\">Sa</abbr>"
+msgstr ""
+
+#: includes/Data.php:1296
+msgid "<abbr title=\"Sunday\">Su</abbr>"
+msgstr ""
+
+#: includes/Data.php:1300
+#: includes/Metaboxes/Kontakt.php:408
+msgid "Monday"
+msgstr ""
+
+#: includes/Data.php:1301
+#: includes/Metaboxes/Kontakt.php:409
+msgid "Tuesday"
+msgstr ""
+
+#: includes/Data.php:1302
+#: includes/Metaboxes/Kontakt.php:410
+msgid "Wednesday"
+msgstr ""
+
+#: includes/Data.php:1303
+#: includes/Metaboxes/Kontakt.php:411
+msgid "Thursday"
+msgstr ""
+
+#: includes/Data.php:1304
 #: includes/Metaboxes/Kontakt.php:412
-msgid "Weitere Sprechzeit einfügen"
+msgid "Friday"
+msgstr ""
+
+#: includes/Data.php:1305
+#: includes/Metaboxes/Kontakt.php:413
+msgid "Saturday"
+msgstr ""
+
+#: includes/Data.php:1306
+#: includes/Metaboxes/Kontakt.php:414
+msgid "Sunday"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:55
+msgid "Short Contact description"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:62
+msgid "Short description of the contact when using the attribute <code>show=\"description\"</code>."
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:69
+msgid "Short description (sidebar and compact contact lists)"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:70
+msgid "This short description is used with the attribute <code>show=\"description\"</code> within a sidebar (<code>format=\"sidebar\"</code>) or a list (<code>format=\"kompakt\"</code>)."
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:84
+#: includes/Taxonomy/Kontakt.php:64
+msgid "Contact information"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:91
+msgid "Honorific prefix"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:95
+msgid "Not specified"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:96
+msgid "Doctor"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:97
+msgid "Professor"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:98
+msgid "Professor Doctor"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:99
+msgid "Professor (Emeritus)"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:100
+msgid "Professor Doctor (Emeritus)"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:101
+msgid "Privatdozent"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:102
+msgid "Privatdozent Doctor"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:132
+msgid "Honorific suffix"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:143
+msgid "Job title/function"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:154
+msgid "Enter the organization (chair or institution)."
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:164
+msgid "Enter the department or working group."
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:186
+msgid "Location of telephone and fax connection"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:191
+msgid "University-internal (Erlangen)"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:192
+msgid "University-internal (Nuremberg)"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:193
+msgid "General telephone number"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:198
+#: includes/Metaboxes/Kontakt.php:503
+#: includes/Schema.php:341
+msgid "Phone"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:199
+msgid "For university-internal numbers use the international format +49 9131 85-22222 for Erlangen and +49 911 5302-555 for Nuremberg."
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:209
+#: includes/Metaboxes/Kontakt.php:504
+msgid "Fax"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:210
+msgid "For university-internal numbers use the international format +49 9131 85-22222 for Erlangen and +49 911 5302-555 for Nuremberg, for numbers outside the university use the international format +49 9131 1111111."
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:220
+msgid "Mobile phone"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:221
+msgid "Please use the international format +49 176 1111111."
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:231
+#: includes/Metaboxes/Kontakt.php:505
+#: includes/Schema.php:422
+msgid "Email"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:241
+#: includes/Schema.php:439
+msgid "Web page"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:251
+msgid "Sort field"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:252
+msgid "Use this for sorting that is not based on name, contact page title, or first name. Enter the letters or numbers you want to sort by here. To sort the entries, include the attribute <code>sort=“sorting_field”</code> in the shortcode."
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:261
+msgid "Name and \"more\"-link link to page ..."
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:262
+msgid "Optional URL for a self defined webpage of the contact. If this field stays empty, the contact link will be set to the contact page."
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:275
+msgid "Postal address data"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:281
+msgid "Street address"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:290
+msgid "Postal code"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:300
+msgid "City"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:308
+msgid "Country"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:351
+msgid "Social media"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:369
+msgid "Office hours: headline"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:370
+msgid "Output in bold letters before office hours."
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:375
+msgid "Office hours: general remarks or comments"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:376
+msgid "You can use HTML for formatting (e.g. &lt;br&gt; for line break). Output before office hours."
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:386
+msgid "Office hours {#}"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:387
+msgid "Add another office hour"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:388
+msgid "Delete office hour"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:393
+msgid "Repetition"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:397
+msgid "None"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:398
+msgid "daily"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:399
+msgid "weekly"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:400
+msgid "every 2 weeks"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:404
+msgid "date"
 msgstr ""
 
 #: includes/Metaboxes/Kontakt.php:418
-msgid "Wiederholung"
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:260
-msgid ""
-"Wird für eine Sortierung verwendet, die sich weder nach Name, Titel der "
-"Kontaktseite oder Vorname richten soll. Geben SIe hier Buchstaben oder "
-"Zahlen ein, nach denen sortiert werden sollen. Zur Sortierunge der Einträge "
-"geben Sie im Shortcode das Attribut <code>sort=\"sortierfeld\"</code> ein."
-msgstr ""
-
-#: includes/Metaboxes/Kontakt.php:395
-msgid "Wird in Fettdruck über den Sprechzeiten ausgegeben."
+msgid "from"
 msgstr ""
 
 #: includes/Metaboxes/Kontakt.php:424
-msgid "wöchentlich"
+msgid "to"
 msgstr ""
 
-#: config/config.php:428
-msgid ""
-"Zeigt auf der Kontaktvisitenkarte und bei Nutzung des Shortcodes mit dem "
-"Attribut <code>format=\"page\"</code> die Bildunterschriften eines "
-"Kontaktbildes an."
+#: includes/Metaboxes/Kontakt.php:435
+msgid "Comment"
 msgstr ""
 
-#: config/config.php:477
-msgid ""
-"Zeigt in der Bearbeitung von Seiten und Beiträgen eine Kontakt-Box an, aus "
-"der man bequem die Liste der Kontakte ablesen kann."
+#: includes/Metaboxes/Kontakt.php:450
+msgid "Meta data for contact"
 msgstr ""
 
-#: config/config.php:632 config/config.php:786 config/config.php:953
-msgid "Zu versteckende Felder, obige Checkboxen überschreibend"
+#: includes/Metaboxes/Kontakt.php:456
+msgid "Type of contact"
 msgstr ""
 
-#: includes/Metaboxes/Kontakt.php:289
-msgid "Zugeordneter Standort"
+#: includes/Metaboxes/Kontakt.php:459
+msgid "Person (general)"
 msgstr ""
 
-#: config/config.php:146
-msgid "Zuordnung von Personen und Kontakten zu verschiedenen Kategorien"
+#: includes/Metaboxes/Kontakt.php:460
+msgid "Person (male)"
 msgstr ""
 
-#: includes/Metaboxes/Kontakt.php:401
-msgid ""
-"Zur Formatierung können HTML-Befehle verwendet werden (z.B. &lt;br&gt; für "
-"Zeilenumbruch). Wird vor den Sprechzeiten ausgegeben."
+#: includes/Metaboxes/Kontakt.php:461
+msgid "Person (female)"
 msgstr ""
 
-#: includes/Templates/archive-person-fau-theme.php:35
-#: includes/Templates/archive-standort-fau-theme.php:32
-msgid "Zurück"
+#: includes/Metaboxes/Kontakt.php:462
+msgid "Institution"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:463
+msgid "Alias"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:477
+msgid "Contact person / related contacts"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:483
+msgid "Type of relationship"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:484
+msgid "This text will be shown in front of the related contacts (e.g. Secretary, Contact via)."
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:489
+msgid "Choose related contacts"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:497
+msgid "Shown data of related contacts"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:510
+msgid "Hide own data"
+msgstr ""
+
+#: includes/Metaboxes/Kontakt.php:511
+msgid "Only informations of related contacts will be shown in output."
+msgstr ""
+
+#: includes/PublicAccess.php:74
+msgid "No feeds or embeds are provided for contacts."
+msgstr ""
+
+#: includes/PublicAccess.php:75
+msgid "Not found"
+msgstr ""
+
+#: includes/Schema.php:368
+msgid "Mobile"
+msgstr ""
+
+#: includes/Schema.php:490
+msgid "Page of"
+msgstr ""
+
+#: includes/Shortcodes/Kontakt.php:83
+msgid "Please enter the title or ID of the contact entry."
+msgstr ""
+
+#: includes/Shortcodes/Kontakt.php:90
+msgid "We could not find any entry with the given search term %s. Try to use the ID of the contact information instead."
+msgstr ""
+
+#: includes/Shortcodes/Kontakt.php:186
+msgid "We could not find any entry with the given search term %s."
+msgstr ""
+
+#: includes/Shortcodes/Kontakt.php:363
+msgid "We could not find any entry in the category %s."
+msgstr ""
+
+#: includes/Shortcodes/Kontakt.php:365
+msgid "Category %s could not be found."
+msgstr ""
+
+#: includes/Shortcodes/Kontakt.php:507
+#: includes/Shortcodes/Kontakt.php:523
+msgid "-- All --"
+msgstr ""
+
+#: includes/Taxonomy/Kontakt.php:46
+msgctxt "Post Type Singular Name"
+msgid "Contact"
+msgstr ""
+
+#: includes/Taxonomy/Kontakt.php:47
+msgid "Contacts"
+msgstr ""
+
+#: includes/Taxonomy/Kontakt.php:48
+msgid "Parent Contact"
 msgstr ""
 
 #: includes/Taxonomy/Kontakt.php:49
-msgid "Übergeordneter Kontakt"
+msgid "All contacts"
 msgstr ""
 
-#: includes/Taxonomy/Standort.php:30
-msgid "Übergeordneter Standort"
+#: includes/Taxonomy/Kontakt.php:50
+msgid "Show contact"
 msgstr ""
 
-#: config/config.php:675 config/config.php:828 config/config.php:907
-msgid "Überschriftenebene der ersten Überschrift"
+#: includes/Taxonomy/Kontakt.php:51
+msgid "Add Contact"
 msgstr ""
 
-#: config/config.php:145
-msgid "Übersicht"
+#: includes/Taxonomy/Kontakt.php:52
+msgid "Add New"
+msgstr ""
+
+#: includes/Taxonomy/Kontakt.php:53
+msgid "Edit contact"
+msgstr ""
+
+#: includes/Taxonomy/Kontakt.php:54
+msgid "Update contact"
+msgstr ""
+
+#: includes/Taxonomy/Kontakt.php:55
+msgid "Search contacts"
+msgstr ""
+
+#: includes/Taxonomy/Kontakt.php:56
+msgid "No contacts found"
+msgstr ""
+
+#: includes/Taxonomy/Kontakt.php:57
+msgid "No contacts found in trash"
+msgstr ""
+
+#: includes/Taxonomy/Kontakt.php:63
+#: includes/Widgets/KontaktWidget.php:44
+msgid "Contact"
+msgstr ""
+
+#: includes/Taxonomy/Kontakt.php:166
+msgid "Show all %s"
+msgstr ""
+
+#: includes/Taxonomy/Kontakt.php:188
+msgid "Editor"
+msgstr ""
+
+#: includes/Taxonomy/Kontakt.php:189
+msgid "Date"
+msgstr ""
+
+#: includes/Templates/archive-person-fau-theme.php:10
+#: includes/Templates/archive-person.php:4
+msgid "Contact list"
+msgstr ""
+
+#: includes/Templates/archive-person-fau-theme.php:26
+#: includes/Templates/archive-person.php:20
+msgid "We are sorry."
+msgstr ""
+
+#: includes/Templates/archive-person-fau-theme.php:27
+#: includes/Templates/archive-person.php:21
+#: includes/Templates/single-person-fau-theme.php:30
+msgid "We cannot get any information about this contact."
+msgstr ""
+
+#: includes/Templates/archive-person-fau-theme.php:33
+msgid "Navigation"
+msgstr ""
+
+#: includes/Templates/archive-person-fau-theme.php:35
+msgid "Back"
+msgstr ""
+
+#: includes/Templates/archive-person-fau-theme.php:36
+msgid "Continue"
+msgstr ""
+
+#: includes/Templates/archive-person.php:26
+msgid "<span class=\"meta-nav\">&laquo;</span> Back"
+msgstr ""
+
+#: includes/Templates/archive-person.php:27
+msgid "Next <span class=\"meta-nav\">&raquo;</span>"
+msgstr ""
+
+#: includes/Widgets/KontaktWidget.php:14
+msgid "Contact card"
+msgstr ""
+
+#: includes/Widgets/KontaktWidget.php:15
+msgid "Show contact information"
 msgstr ""

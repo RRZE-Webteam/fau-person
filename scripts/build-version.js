@@ -137,7 +137,7 @@ function setPluginVersion(pluginRoot, pkg, newVersion) {
 
 function setPluginCompatibility(pluginRoot, pkg) {
 	var compatibility = pkg.compatibility;
-	var filePath = path.join(pluginRoot, 'config', 'config.php');
+	var filePath = path.join(pluginRoot, 'includes', 'Config.php');
 	var content;
 	var updated;
 

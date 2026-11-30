@@ -1,5 +1,5 @@
 === Plugin Name: fau-person ===
-Version: 3.10.10
+Version: 3.11.0
 Plugin URI: https://github.com/RRZE-Webteam/fau-person
 GitHub Issue URL: https://github.com/RRZE-Webteam/fau-person/issues
 Author: RRZE-Webteam <webmaster@fau.de> (https://www.rrze.fau.de)
@@ -13,4 +13,4 @@ Tags: Plugin, WordPress, FAU-Person, FAU, RRZE
 
 == Description ==
 
-Kontakt-Plugin für FAU Webauftritte.
+Kontakt- und Visitenkarten-Plugin für Webauftritte.

@@ -4,8 +4,7 @@ namespace FAU_Person\Taxonomy;
 
 use FAU_Person\Data;
 use FAU_Person\Schema;
-use function FAU_Person\Config\getUnivISConfig;
-use function FAU_Person\Config\get_fau_person_capabilities;
+use FAU_Person\Config;
 
 defined('ABSPATH') || exit;
 
@@ -44,25 +43,25 @@ class Kontakt extends Taxonomy
 
         $labels = [
             'name' => _x($archive_title, 'Post Type General Name', 'fau-person'),
-            'singular_name' => _x('Kontakt', 'Post Type Singular Name', 'fau-person'),
-            'menu_name' => __('Kontakte', 'fau-person'),
-            'parent_item_colon' => __('Übergeordneter Kontakt', 'fau-person'),
-            'all_items' => __('Alle Kontakte', 'fau-person'),
-            'view_item' => __('Kontakt ansehen', 'fau-person'),
-            'add_new_item' => __('Kontakt hinzufügen', 'fau-person'),
-            'add_new' => __('Neuer Kontakt', 'fau-person'),
-            'edit_item' => __('Kontakt bearbeiten', 'fau-person'),
-            'update_item' => __('Kontakt aktualisieren', 'fau-person'),
-            'search_items' => __('Kontakte suchen', 'fau-person'),
-            'not_found' => __('Keine Kontakte gefunden', 'fau-person'),
-            'not_found_in_trash' => __('Keine Kontakte in Papierkorb gefunden', 'fau-person'),
+            'singular_name' => _x('Contact', 'Post Type Singular Name', 'fau-person'),
+            'menu_name' => __('Contacts', 'fau-person'),
+            'parent_item_colon' => __('Parent Contact', 'fau-person'),
+            'all_items' => __('All contacts', 'fau-person'),
+            'view_item' => __('Show contact', 'fau-person'),
+            'add_new_item' => __('Add Contact', 'fau-person'),
+            'add_new' => __('Add New', 'fau-person'),
+            'edit_item' => __('Edit contact', 'fau-person'),
+            'update_item' => __('Update contact', 'fau-person'),
+            'search_items' => __('Search contacts', 'fau-person'),
+            'not_found' => __('No contacts found', 'fau-person'),
+            'not_found_in_trash' => __('No contacts found in trash', 'fau-person'),
         ];
 
 
-        $caps = get_fau_person_capabilities();
+        $caps = Config::getCapabilities();
         $person_args = array(
-            'label' => __('Kontakt', 'fau-person'),
-            'description' => __('Kontaktinformationen', 'fau-person'),
+            'label' => __('Contact', 'fau-person'),
+            'description' => __('Contact information', 'fau-person'),
             'labels' => $labels,
             'supports' => array('title', 'editor', 'author', 'thumbnail', 'revisions'),
             'taxonomies' => array('persons_category'),
@@ -83,7 +82,8 @@ class Kontakt extends Taxonomy
                 'slug' => $archive_slug,
                 'with_front' => true,
                 'pages' => true,
-                'feeds' => true,
+                // Keine Feeds für Kontakte (siehe PublicAccess)
+                'feeds' => false,
             ],
             'capability_type' => $this->postType,
             'capabilities' => $caps,
@@ -163,11 +163,11 @@ class Kontakt extends Taxonomy
             foreach ($filters as $tax_slug) {
                 $tax_obj = get_taxonomy($tax_slug);
                 wp_dropdown_categories(array(
-                    'show_option_all' => sprintf(__('Alle %s anzeigen', 'fau-person'), $tax_obj->label),
+                    'show_option_all' => sprintf(__('Show all %s', 'fau-person'), $tax_obj->label),
                     'taxonomy' => $tax_slug,
                     'name' => $tax_obj->name,
                     'orderby' => 'name',
-                    'selected' => isset($_GET[$tax_slug]) ? $_GET[$tax_slug] : '',
+                    'selected' => isset($_GET[$tax_slug]) ? sanitize_text_field(wp_unslash($_GET[$tax_slug])) : '',
                     'hierarchical' => $tax_obj->hierarchical,
                     'show_count' => true,
                     'hide_if_empty' => true
@@ -181,13 +181,12 @@ class Kontakt extends Taxonomy
     {
         $cols = array(
             'cb' => '<input type="checkbox" />',
-            'title' => __('Titel', 'fau-person'),
-            'thumb' => __('Bild', 'fau-person'),
+            'title' => __('Title', 'fau-person'),
+            'thumb' => __('Thumbnail', 'fau-person'),
             // 'fullname' => __('Angezeigter Name', 'fau-person'),
             // 'contact' => __('Kontakt', 'fau-person'),
-            'source' => __('Datenquelle', 'fau-person'),
-            'author' => __('Bearbeiter', 'fau-person'),
-            'date' => __('Datum', 'fau-person'),
+            'author' => __('Editor', 'fau-person'),
+            'date' => __('Date', 'fau-person'),
         );
 
         return $cols;
@@ -195,10 +194,6 @@ class Kontakt extends Taxonomy
 
     public function custom_columns($column, $post_id)
     {
-        $univisid = get_post_meta($post_id, 'fau_person_univis_id', true);
-        //$data = Data::get_fields($post_id, $univisid, 0);
-        $univisconfig = getUnivISConfig();
-        $api_url = $univisconfig['api_url'];
 
         switch ($column) {
             case 'thumb':
@@ -218,13 +213,6 @@ class Kontakt extends Taxonomy
             //     echo $data['email'];
             //     echo Schema::create_contactpointlist($data, 'ul', '', '', 'li');
             //     break;
-            case 'source':
-                if ($univisid) {
-                    echo __('UnivIS', 'fau-person') . ' (Id: <a target="univis" href="' . $api_url . '?search=persons&id=' . $univisid . '&show=info">' . $univisid . '</a>)';
-                } else {
-                    echo __('Lokal', 'fau-person');
-                }
-                break;
         }
     }
 
@@ -233,7 +221,6 @@ class Kontakt extends Taxonomy
     {
         $columns = array(
             'title' => 'title',
-            'source' => 'source',
             'date' => 'date',
         );
         return $columns;
@@ -265,25 +252,6 @@ class Kontakt extends Taxonomy
                 $orderby = $query->query['orderby'];
             }
 
-            if ('source' == $orderby) {
-                $query->set('orderby', 'meta_value');
-
-                $meta_query = array(
-                    'relation' => 'OR',
-                    array(
-                        'key' => 'fau_person_univis_id',
-                        'compare' => 'NOT EXISTS',
-                        'value' => 0,
-                    ),
-                    array(
-                        'key' => 'fau_person_univis_id',
-                        'compare' => 'EXISTS'
-                    )
-                );
-
-
-                $query->set('meta_query', $meta_query);
-            }
         }
     }
 }

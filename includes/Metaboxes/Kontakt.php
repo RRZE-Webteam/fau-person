@@ -3,7 +3,7 @@
 namespace FAU_Person\Metaboxes;
 
 use FAU_Person\Data;
-use function FAU_Person\Config\getSocialMediaList;
+use FAU_Person\Config;
 
 defined('ABSPATH') || exit;
 
@@ -31,7 +31,6 @@ class Kontakt extends Metaboxes
         $prefix = $this->prefix;
 
         $contactselect_connection = Data::get_contactdata(1);
-        $standortselect =  Data::get_standortdata();
         $default_fau_person_typ = Data::get_default_fau_person_typ();
 
         $person_id = 0;
@@ -44,13 +43,6 @@ class Kontakt extends Metaboxes
 
         $univis_id = get_post_meta($person_id, 'fau_person_univis_id', true);
         $univisdata = Data::get_fields($person_id, $univis_id, 0, false, true);
-
-        if ($univisdata) {
-            $univis_sync = '';
-        } else {
-            $univis_sync = '<p class="cmb2-metabox-description">' . __('Derzeit sind keine Daten aus UnivIS syncronisiert.', 'fau-person') . '</p>';
-        }
-        $standort_default = Data::get_standort_defaults($person_id);
         $univis_default = Data::univis_defaults($person_id);
 
         $defaultkurzauszug = '';
@@ -60,22 +52,22 @@ class Kontakt extends Metaboxes
         // Meta-Box Weitere Informationen - fau_person_adds
         $meta_boxes['fau_person_textinfos'] = array(
             'id' => 'fau_person_textinfos',
-            'title' => __('Kontakt Beschreibung in Kurzform', 'fau-person'),
+            'title' => __('Short Contact description', 'fau-person'),
             'object_types' => array('person'), // post type
             'context' => 'normal',
             'priority' => 'high',
             'fields' => array(
                 array(
-                    'name' => __('Kurzbeschreibung', 'fau-person'),
-                    'desc' => __('Kurzform und Zusammenfassung der Kontaktbeschreibung bei Nutzung des Attributs <code>show="description"</code>.', 'fau-person'),
+                    'name' => __('Short description', 'fau-person'),
+                    'desc' => __('Short description of the contact when using the attribute <code>show="description"</code>.', 'fau-person'),
                     'type' => 'textarea_small',
                     'id' => $prefix . 'description',
                     'default'    => $defaultkurzauszug
                 ),
 
                 array(
-                    'name' => __('Kurzbeschreibung (Sidebar und Kompakt)', 'fau-person'),
-                    'desc' => __('Diese Kurzbeschreibung wird bei der Anzeige von <code>show="description"</code> in einer Sidebar (<code>format="sidebar"</code>) oder einer Liste (<code>format="kompakt"</code>) verwendet.', 'fau-person'),
+                    'name' => __('Short description (sidebar and compact contact lists)', 'fau-person'),
+                    'desc' => __('This short description is used with the attribute <code>show="description"</code> within a sidebar (<code>format="sidebar"</code>) or a list (<code>format="kompakt"</code>).', 'fau-person'),
                     'type' => 'textarea_small',
                     'id' => $prefix . 'small_description',
                     'default'    => $defaultkurzauszug
@@ -89,32 +81,32 @@ class Kontakt extends Metaboxes
         // Meta-Box Kontaktinformation - fau_person_info
         $meta_boxes['fau_person_info'] = array(
             'id' => 'fau_person_info',
-            'title' => __('Kontaktinformationen', 'fau-person'),
+            'title' => __('Contact information', 'fau-person'),
             'object_types' => array('person'), // post type
             //'show_on_cb' => array( 'key' => 'submenu-slug', 'value' => 'kontakt' ),        
             'context' => 'normal',
             'priority' => 'default',
             'fields' => array(
                 array(
-                    'name' => __('Titel (Präfix)', 'fau-person'),
+                    'name' => __('Honorific prefix', 'fau-person'),
                     'desc' => '',
                     'type' => 'select',
                     'options' => array(
-                        '' => __('Keine Angabe', 'fau-person'),
-                        'Dr.' => __('Doktor', 'fau-person'),
+                        '' => __('Not specified', 'fau-person'),
+                        'Dr.' => __('Doctor', 'fau-person'),
                         'Prof.' => __('Professor', 'fau-person'),
-                        'Prof. Dr.' => __('Professor Doktor', 'fau-person'),
+                        'Prof. Dr.' => __('Professor Doctor', 'fau-person'),
                         'Prof. em.' => __('Professor (Emeritus)', 'fau-person'),
-                        'Prof. Dr. em.' => __('Professor Doktor (Emeritus)', 'fau-person'),
+                        'Prof. Dr. em.' => __('Professor Doctor (Emeritus)', 'fau-person'),
                         'PD' => __('Privatdozent', 'fau-person'),
-                        'PD Dr.' => __('Privatdozent Doktor', 'fau-person')
+                        'PD Dr.' => __('Privatdozent Doctor', 'fau-person')
                     ),
                     'id' => $prefix . 'honorificPrefix',
                     'after' => $univis_default['honorificPrefix'],
                     'show_on_cb' => 'callback_cmb2_show_on_person'
                 ),
                 array(
-                    'name' => __('Vorname', 'fau-person'),
+                    'name' => __('Given name', 'fau-person'),
                     'desc' => '',
                     'type' => 'text',
                     'id' => $prefix . 'givenName',
@@ -125,7 +117,7 @@ class Kontakt extends Metaboxes
                     ),
                 ),
                 array(
-                    'name' => __('Nachname', 'fau-person'),
+                    'name' => __('Family name', 'fau-person'),
                     'desc' => '',
                     'type' => 'text',
                     'id' => $prefix . 'familyName',
@@ -137,7 +129,7 @@ class Kontakt extends Metaboxes
                 ),
 
                 array(
-                    'name' => __('Abschluss (Suffix)', 'fau-person'),
+                    'name' => __('Honorific suffix', 'fau-person'),
                     'desc' => '',
                     'type' => 'text',
                     'id' => $prefix . 'honorificSuffix',
@@ -148,7 +140,7 @@ class Kontakt extends Metaboxes
                     'show_on_cb' => 'callback_cmb2_show_on_person'
                 ),
                 array(
-                    'name' => __('Position/Funktion', 'fau-person'),
+                    'name' => __('Job title/function', 'fau-person'),
                     'desc' => '',
                     'id' => $prefix . 'jobTitle',
                     'type' => 'text',
@@ -158,8 +150,8 @@ class Kontakt extends Metaboxes
                     ),
                 ),
                 array(
-                    'name' => __('Organisation', 'fau-person'),
-                    'desc' => __('Geben Sie hier die Organisation (Lehrstuhl oder Einrichtung) ein.', 'fau-person'),
+                    'name' => __('Organization', 'fau-person'),
+                    'desc' => __('Enter the organization (chair or institution).', 'fau-person'),
                     'type' => 'text',
                     'id' => $prefix . 'worksFor',
                     'after' => $univis_default['worksFor'],
@@ -168,8 +160,8 @@ class Kontakt extends Metaboxes
                     ),
                 ),
                 array(
-                    'name' => __('Abteilung', 'fau-person'),
-                    'desc' => __('Geben Sie hier die Abteilung oder Arbeitsgruppe ein.', 'fau-person'),
+                    'name' => __('Working group', 'fau-person'),
+                    'desc' => __('Enter the department or working group.', 'fau-person'),
                     'type' => 'text',
                     'id' => $prefix . 'department',
                     'after' => $univis_default['department'],
@@ -181,7 +173,7 @@ class Kontakt extends Metaboxes
 
 
                 array(
-                    'name' => __('Raum', 'fau-person'),
+                    'name' => __('Room', 'fau-person'),
                     'desc' => '',
                     'type' => 'text',
                     'id' => $prefix . 'workLocation',
@@ -191,20 +183,20 @@ class Kontakt extends Metaboxes
                     ),
                 ),
                 array(
-                    'name' => __('Standort Telefon- und Faxanschluss', 'fau-person'),
+                    'name' => __('Location of telephone and fax connection', 'fau-person'),
                     'desc' => '',
                     'type' => 'radio',
                     'id' => $prefix . 'telephone_select',
                     'options' => array(
-                        'erl' => __('Uni-intern, Standort Erlangen', 'fau-person'),
-                        'nbg' => __('Uni-intern, Standort Nürnberg', 'fau-person'),
-                        'standard' => __('Allgemeine Rufnummer', 'fau-person')
+                        'erl' => __('University-internal (Erlangen)', 'fau-person'),
+                        'nbg' => __('University-internal (Nuremberg)', 'fau-person'),
+                        'standard' => __('General telephone number', 'fau-person')
                     ),
                     'default' => 'standard'
                 ),
                 array(
-                    'name' => __('Telefon', 'fau-person'),
-                    'desc' => __('Bitte geben Sie uni-interne Nummern für Erlangen in der internationalen Form +49 9131 85-22222 und für Nürnberg in der internationalen Form +49 911 5302-555 an.', 'fau-person'),
+                    'name' => __('Phone', 'fau-person'),
+                    'desc' => __('For university-internal numbers use the international format +49 9131 85-22222 for Erlangen and +49 911 5302-555 for Nuremberg.', 'fau-person'),
                     'type' => 'text',
                     'id' => $prefix . 'telephone',
                     'sanitization_cb' => 'validate_number',
@@ -214,8 +206,8 @@ class Kontakt extends Metaboxes
                     ),
                 ),
                 array(
-                    'name' => __('Telefax', 'fau-person'),
-                    'desc' => __('Bitte geben Sie uni-interne Nummern für Erlangen in der internationalen Form +49 9131 85-22222 und für Nürnberg in der internationalen Form +49 911 5302-555 an, uni-externe Nummern in der internationalen Form +49 9131 1111111.', 'fau-person'),
+                    'name' => __('Fax', 'fau-person'),
+                    'desc' => __('For university-internal numbers use the international format +49 9131 85-22222 for Erlangen and +49 911 5302-555 for Nuremberg, for numbers outside the university use the international format +49 9131 1111111.', 'fau-person'),
                     'type' => 'text',
                     'id' => $prefix . 'faxNumber',
                     'sanitization_cb' => 'validate_number',
@@ -225,8 +217,8 @@ class Kontakt extends Metaboxes
                     ),
                 ),
                 array(
-                    'name' => __('Mobiltelefon', 'fau-person'),
-                    'desc' => __('Bitte geben Sie die Nummer in der internationalen Form +49 176 1111111 an.', 'fau-person'),
+                    'name' => __('Mobile phone', 'fau-person'),
+                    'desc' => __('Please use the international format +49 176 1111111.', 'fau-person'),
                     'type' => 'text',
                     'sanitization_cb' => 'validate_number',
                     'id' => $prefix . 'mobilePhone',
@@ -236,7 +228,7 @@ class Kontakt extends Metaboxes
                     ),
                 ),
                 array(
-                    'name' => __('E-Mail', 'fau-person'),
+                    'name' => __('Email', 'fau-person'),
                     'desc' => '',
                     'type' => 'text_email',
                     'id' => $prefix . 'email',
@@ -246,7 +238,7 @@ class Kontakt extends Metaboxes
                     ),
                 ),
                 array(
-                    'name' => __('Webseite', 'fau-person'),
+                    'name' => __('Web page', 'fau-person'),
                     'desc' => '',
                     'type' => 'text_url',
                     'id' => $prefix . 'url',
@@ -256,8 +248,8 @@ class Kontakt extends Metaboxes
                     ),
                 ),
                 array(
-                    'name' => __('Sortierfeld', 'fau-person'),
-                    'desc' => __('Wird für eine Sortierung verwendet, die sich weder nach Name, Titel der Kontaktseite oder Vorname richten soll. Geben SIe hier Buchstaben oder Zahlen ein, nach denen sortiert werden sollen. Zur Sortierunge der Einträge geben Sie im Shortcode das Attribut <code>sort="sortierfeld"</code> ein.', 'fau-person'),
+                    'name' => __('Sort field', 'fau-person'),
+                    'desc' => __('Use this for sorting that is not based on name, contact page title, or first name. Enter the letters or numbers you want to sort by here. To sort the entries, include the attribute <code>sort=“sorting_field”</code> in the shortcode.', 'fau-person'),
                     'type' => 'text_small',
                     'id' => $prefix . 'alternateName',
                     'attributes'  => array(
@@ -266,8 +258,8 @@ class Kontakt extends Metaboxes
                     'show_on_cb' => 'callback_cmb2_show_on_einrichtung'
                 ),
                 array(
-                    'name' => __('Name und "Mehr"-Link verlinken auf Seite ...', 'fau-person'),
-                    'desc' => __('Optionale URL-Angabe zu einer selbst gepflegten Seite für Details zum Kontakt. Wenn diese Angabe leer gelassen wird, wird zu der automatisch erstellten Kontaktseite verlinkt.', 'fau-person'),
+                    'name' => __('Name and "more"-link link to page ...', 'fau-person'),
+                    'desc' => __('Optional URL for a self defined webpage of the contact. If this field stays empty, the contact link will be set to the contact page.', 'fau-person'),
                     'type' => 'text_url',
                     'id' => $prefix . 'link',
                     'attributes'  => array(
@@ -280,59 +272,42 @@ class Kontakt extends Metaboxes
 
         $meta_boxes['fau_person_adressdaten'] = array(
             'id' => 'fau_person_adressdaten',
-            'title' => __('Postalische Adressdaten', 'fau-person'),
+            'title' => __('Postal address data', 'fau-person'),
             'object_types' => array('person'), // post type
             'context' => 'normal',
             'priority' => 'default',
             'fields' => array(
                 array(
-                    'name' => __('Zugeordneter Standort', 'fau-person'),
-                    //'desc' => 'Der Standort, von dem die Daten angezeigt werden sollen.',
-                    'type' => 'select',
-                    'id' => $prefix . 'standort_id',
-                    'options' => $standortselect,
-                ),
-                array(
-                    'name' => __('Standort-Daten für Adressanzeige nutzen', 'fau-person'),
-                    'desc' => __('Die Adressdaten werden aus dem Standort bezogen; die folgenden optionalen Felder und Adressdaten aus UnivIS werden überschrieben.', 'fau-person'),
-                    'type' => 'checkbox',
-                    'id' => $prefix . 'standort_sync',
-                ),
-                array(
-                    'name' => __('Straße und Hausnummer', 'fau-person'),
+                    'name' => __('Street address', 'fau-person'),
                     'type' => 'text',
                     'id' => $prefix . 'streetAddress',
-                    'after' =>  $standort_default['streetAddress'],
                     'attributes'  => array(
                         'placeholder' => $univisdata['streetAddress'],
                     ),
 
                 ),
                 array(
-                    'name' => __('Postleitzahl', 'fau-person'),
+                    'name' => __('Postal code', 'fau-person'),
                     //'desc' => 'Wenn der Ort aus UnivIS übernommen werden soll bitte leer lassen!',
                     'type' => 'text_small',
                     'id' => $prefix . 'postalCode',
                     'sanitization_cb' => 'validate_plz',
-                    'after' => $standort_default['postalCode'],
                     'attributes'  => array(
                         'placeholder' => $univisdata['postalCode'],
                     ),
                 ),
                 array(
-                    'name' => __('Ort', 'fau-person'),
+                    'name' => __('City', 'fau-person'),
                     'type' => 'text',
                     'id' => $prefix . 'addressLocality',
-                    'after' => $standort_default['addressLocality'],
                     'attributes'  => array(
                         'placeholder' => $univisdata['addressLocality'],
                     ),
                 ),
                 array(
-                    'name' => __('Land', 'fau-person'),
+                    'name' => __('Country', 'fau-person'),
                     'type' => 'text',
                     'id' => $prefix . 'addressCountry',
-                    'after' => $standort_default['addressCountry'],
                     'attributes'  => array(
                         'placeholder' => $univisdata['addressCountry'],
                     ),
@@ -348,7 +323,7 @@ class Kontakt extends Metaboxes
 	    ],
 	*/
 
-        $somes = getSocialMediaList();
+        $somes = Config::getSocialMediaList();
         $somefields = array();
 
 
@@ -373,7 +348,7 @@ class Kontakt extends Metaboxes
         // Meta-Box Social Media - fau_person_social_media
         $meta_boxes['fau_person_social_media'] = array(
             'id' => 'fau_person_social_media',
-            'title' => __('Social Media', 'fau-person'),
+            'title' => __('Social media', 'fau-person'),
             'object_types' => array('person'), // post type
             'context' => 'normal',
             'priority' => 'default',
@@ -384,21 +359,21 @@ class Kontakt extends Metaboxes
         // Meta-Box Weitere Informationen - fau_person_adds
         $meta_boxes['fau_person_adds'] = array(
             'id' => 'fau_person_adds',
-            'title' => __('Sprechzeiten', 'fau-person'),
+            'title' => __('Office hours', 'fau-person'),
             'object_types' => array('person'), // post type
             'context' => 'normal',
             'priority' => 'default',
             'fields' => array(
 
                 array(
-                    'name' => __('Sprechzeiten: Überschrift', 'fau-person'),
-                    'desc' => __('Wird in Fettdruck über den Sprechzeiten ausgegeben.', 'fau-person'),
+                    'name' => __('Office hours: headline', 'fau-person'),
+                    'desc' => __('Output in bold letters before office hours.', 'fau-person'),
                     'type' => 'text',
                     'id' => $prefix . 'hoursAvailable_text'
                 ),
                 array(
-                    'name' => __('Sprechzeiten: Allgemeines oder Anmerkungen', 'fau-person'),
-                    'desc' => __('Zur Formatierung können HTML-Befehle verwendet werden (z.B. &lt;br&gt; für Zeilenumbruch). Wird vor den Sprechzeiten ausgegeben.', 'fau-person'),
+                    'name' => __('Office hours: general remarks or comments', 'fau-person'),
+                    'desc' => __('You can use HTML for formatting (e.g. &lt;br&gt; for line break). Output before office hours.', 'fau-person'),
                     'type' => 'textarea_small',
                     'id' => $prefix . 'hoursAvailable'
                 ),
@@ -408,56 +383,56 @@ class Kontakt extends Metaboxes
                     'desc' => $univis_default['hoursAvailable_group'],
                     //'desc' => __('Bitte geben Sie die Sprechzeiten an.', 'fau-person'),
                     'options' => array(
-                        'group_title' => __('Sprechzeit {#}', 'fau-person'),
-                        'add_button' => __('Weitere Sprechzeit einfügen', 'fau-person'),
-                        'remove_button' => __('Sprechzeit löschen', 'fau-person'),
+                        'group_title' => __('Office hours {#}', 'fau-person'),
+                        'add_button' => __('Add another office hour', 'fau-person'),
+                        'remove_button' => __('Delete office hour', 'fau-person'),
                         //'sortable' => true,
                     ),
                     'fields' => array(
                         array(
-                            'name' =>  __('Wiederholung', 'fau-person'),
+                            'name' =>  __('Repetition', 'fau-person'),
                             'id' => 'repeat',
                             'type' => 'radio_inline',
                             'options' => array(
-                                '-' => __('Keine', 'fau-person'),
-                                'd1' => __('täglich', 'fau-person'),
-                                'w1' => __('wöchentlich', 'fau-person'),
-                                'w2' => __('alle 2 Wochen', 'fau-person'),
+                                '-' => __('None', 'fau-person'),
+                                'd1' => __('daily', 'fau-person'),
+                                'w1' => __('weekly', 'fau-person'),
+                                'w2' => __('every 2 weeks', 'fau-person'),
                             )
                         ),
                         array(
-                            'name' =>  __('am', 'fau-person'),
+                            'name' =>  __('date', 'fau-person'),
                             'id' => 'repeat_submode',
                             'type' => 'multicheck',
                             'options' => array(
-                                '1' => __('Montag', 'fau-person'),
-                                '2' => __('Dienstag', 'fau-person'),
-                                '3' => __('Mittwoch', 'fau-person'),
-                                '4' => __('Donnerstag', 'fau-person'),
-                                '5' => __('Freitag', 'fau-person'),
-                                '6' => __('Samstag', 'fau-person'),
-                                '7' => __('Sonntag', 'fau-person'),
+                                '1' => __('Monday', 'fau-person'),
+                                '2' => __('Tuesday', 'fau-person'),
+                                '3' => __('Wednesday', 'fau-person'),
+                                '4' => __('Thursday', 'fau-person'),
+                                '5' => __('Friday', 'fau-person'),
+                                '6' => __('Saturday', 'fau-person'),
+                                '7' => __('Sunday', 'fau-person'),
                             )
                         ),
                         array(
-                            'name' =>  __('von', 'fau-person'),
+                            'name' =>  __('from', 'fau-person'),
                             'id' => 'starttime',
                             'type' => 'text_time',
                             'time_format' => 'H:i',
                         ),
                         array(
-                            'name' =>  __('bis', 'fau-person'),
+                            'name' =>  __('to', 'fau-person'),
                             'id' => 'endtime',
                             'type' => 'text_time',
                             'time_format' => 'H:i',
                         ),
                         array(
-                            'name' =>  __('Raum', 'fau-person'),
+                            'name' =>  __('Room', 'fau-person'),
                             'id' => 'office',
                             'type' => 'text_small',
                         ),
                         array(
-                            'name' =>  __('Bemerkung', 'fau-person'),
+                            'name' =>  __('Comment', 'fau-person'),
                             'id' => 'comment',
                             'type' => 'text',
                         ),
@@ -472,39 +447,23 @@ class Kontakt extends Metaboxes
         // Meta-Box Synchronisierung mit externen Daten - fau_person_sync ab hier
         $meta_boxes['fau_person_sync'] = array(
             'id' => 'fau_person_sync',
-            'title' => __('Metadaten zum Kontakt', 'fau-person'),
+            'title' => __('Meta data for contact', 'fau-person'),
             'object_types' => array('person'), // post type
             'context' => 'side',
             'priority' => 'high',
             'fields' => array(
                 array(
-                    'name' => __('Typ des Eintrags', 'fau-person'),
+                    'name' => __('Type of contact', 'fau-person'),
                     'type' => 'select',
                     'options' => array(
-                        'realperson' => __('Person (allgemein)', 'fau-person'),
-                        'realmale' => __('Person (männlich)', 'fau-person'),
-                        'realfemale' => __('Person (weiblich)', 'fau-person'),
-                        'einrichtung' => __('Einrichtung', 'fau-person'),
-                        'pseudo' => __('Pseudonym', 'fau-person'),
+                        'realperson' => __('Person (general)', 'fau-person'),
+                        'realmale' => __('Person (male)', 'fau-person'),
+                        'realfemale' => __('Person (female)', 'fau-person'),
+                        'einrichtung' => __('Institution', 'fau-person'),
+                        'pseudo' => __('Alias', 'fau-person'),
                     ),
                     'id' => $prefix . 'typ',
                     'default' => $default_fau_person_typ
-                ),
-                array(
-                    'name' => __('UnivIS-Id', 'fau-person'),
-                    'desc' => 'UnivIS-Id des Kontakts (<a href="/wp-admin/edit.php?post_type=person&page=search-univis-id">UnivIS-Id suchen</a>)',
-                    'type' => 'text_small',
-                    'id' => $prefix . 'univis_id',
-                    'sanitization_cb' => 'validate_univis_id',
-                    'show_on_cb' => 'callback_cmb2_show_on_person'
-                ),
-                array(
-                    'name' => __('UnivIS-Daten verwenden', 'fau-person'),
-                    'desc' => __('Daten aus UnivIS überschreiben die Kontaktdaten.', 'fau-person'),
-                    'type' => 'checkbox',
-                    'id' => $prefix . 'univis_sync',
-                    'after' => $univis_sync,
-                    'show_on_cb' => 'callback_cmb2_show_on_person'
                 ),
 
             )
@@ -515,19 +474,19 @@ class Kontakt extends Metaboxes
         // Meta-Box um eine Kontaktperson oder -Einrichtung zuzuordnen
         $meta_boxes['fau_person_connection'] = array(
             'id' => 'fau_person_connection',
-            'title' => __('Ansprechpartner / verknüpfte Kontakte', 'fau-person'),
+            'title' => __('Contact person / related contacts', 'fau-person'),
             'object_types' => array('person'), // post type
             'context' => 'normal',
             'priority' => 'default',
             'fields' => array(
                 array(
-                    'name' => __('Art der Verknüpfung', 'fau-person'),
-                    'desc' => __('Der hier eingegebene Text wird vor der Ausgabe des verknüpften Kontaktes angezeigt (z.B. Vorzimmer, Kontakt über).', 'fau-person'),
+                    'name' => __('Type of relationship', 'fau-person'),
+                    'desc' => __('This text will be shown in front of the related contacts (e.g. Secretary, Contact via).', 'fau-person'),
                     'id' => $prefix . 'connection_text',
                     'type' => 'text',
                 ),
                 array(
-                    'name' => __('Verknüpfte Kontakte auswählen', 'fau-person'),
+                    'name' => __('Choose related contacts', 'fau-person'),
                     'desc' => '',
                     'id' => $prefix . 'connection_id',
                     'type' => 'select',
@@ -535,21 +494,21 @@ class Kontakt extends Metaboxes
                     'repeatable' => true,
                 ),
                 array(
-                    'name' => __('Angezeigte Daten der verknüpften Kontakte', 'fau-person'),
+                    'name' => __('Shown data of related contacts', 'fau-person'),
                     'desc' => '',
                     'id' => $prefix . 'connection_options',
                     'type' => 'multicheck',
                     'options' => array(
-                        'contactPoint' => __('Adresse', 'fau-person'),
-                        'telephone' => __('Telefon', 'fau-person'),
-                        'faxNumber' => __('Telefax', 'fau-person'),
-                        'email' => __('E-Mail', 'fau-person'),
-                        'hoursAvailable' => __('Sprechzeiten', 'fau-person'),
+                        'contactPoint' => __('Address', 'fau-person'),
+                        'telephone' => __('Phone', 'fau-person'),
+                        'faxNumber' => __('Fax', 'fau-person'),
+                        'email' => __('Email', 'fau-person'),
+                        'hoursAvailable' => __('Office hours', 'fau-person'),
                     )
                 ),
                 array(
-                    'name' => __('Eigene Daten ausblenden', 'fau-person'),
-                    'desc' => __('Ausschließlich die verknüpften Kontakte werden in der Ausgabe angezeigt.', 'fau-person'),
+                    'name' => __('Hide own data', 'fau-person'),
+                    'desc' => __('Only informations of related contacts will be shown in output.', 'fau-person'),
                     'type' => 'checkbox',
                     'id' => $prefix . 'connection_only',
                     //'before' => $standort_sync,
