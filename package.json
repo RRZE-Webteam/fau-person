@@ -1,6 +1,6 @@
 {
   "name": "fau-person",
-  "version": "3.11.0",
+  "version": "3.11.1",
   "description": "Kontakt- und Visitenkarten-Plugin für Webauftritte.",
   "main": "fau-person.php",
   "textdomain": "fau-person",
