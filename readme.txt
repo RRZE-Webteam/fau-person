@@ -1,5 +1,5 @@
 === Plugin Name: fau-person ===
-Version: 3.11.0
+Version: 3.11.1
 Plugin URI: https://github.com/RRZE-Webteam/fau-person
 GitHub Issue URL: https://github.com/RRZE-Webteam/fau-person/issues
 Author: RRZE-Webteam <webmaster@fau.de> (https://www.rrze.fau.de)
